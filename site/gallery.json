@@ -3,6 +3,104 @@
   "repo": "neoncreamsoda-hub/neoncreamsoda",
   "items": [
     {
+      "id": "r01-06",
+      "title": "jelly-gravity",
+      "concept": "スマホそのものがお菓子の缶。傾けて・つついて・投げるとゼリーとマカロンがぷるんぷるんに押し合う",
+      "round": 1,
+      "path": "prototypes/r01-06-jelly-gravity/",
+      "thumb": "prototypes/r01-06-jelly-gravity/thumb.jpg",
+      "tags": [
+        "pastel",
+        "physics",
+        "jelly",
+        "touch",
+        "tilt",
+        "sound"
+      ]
+    },
+    {
+      "id": "r01-05",
+      "title": "desktop-pantry",
+      "concept": "冷蔵庫の中身を管理するだけのOS。ウィンドウとエラーが勝手に増え続ける甘いデスクトップ",
+      "round": 1,
+      "path": "prototypes/r01-05-desktop-pantry/",
+      "thumb": "prototypes/r01-05-desktop-pantry/thumb.jpg",
+      "tags": [
+        "pixel",
+        "os-ui",
+        "desktop",
+        "drag",
+        "humor",
+        "steps"
+      ]
+    },
+    {
+      "id": "r01-04",
+      "title": "collage-orbit",
+      "concept": "夜空にお菓子缶をひっくり返した、切り抜きシールのスイーツが月を公転する紙の太陽系ギャラリー",
+      "round": 1,
+      "path": "prototypes/r01-04-collage-orbit/",
+      "thumb": "prototypes/r01-04-collage-orbit/thumb.jpg",
+      "tags": [
+        "collage",
+        "orbit",
+        "sticker",
+        "sparkle",
+        "scroll",
+        "gsap",
+        "2d",
+        "blue"
+      ]
+    },
+    {
+      "id": "r01-03",
+      "title": "chrome-float",
+      "concept": "真夜中の喫茶店の、溶けかけた水銀のクリームソーダ",
+      "round": 1,
+      "path": "prototypes/r01-03-chrome-float/",
+      "thumb": "prototypes/r01-03-chrome-float/thumb.jpg",
+      "tags": [
+        "neon",
+        "3d",
+        "chrome",
+        "liquid-metal",
+        "touch",
+        "minimal"
+      ]
+    },
+    {
+      "id": "r01-02",
+      "title": "halftone-poster",
+      "concept": "刷りそこないの苺：3版がずれたリソグラフのポスターに網点のいちごが落ちて溶ける",
+      "round": 1,
+      "path": "prototypes/r01-02-halftone-poster/",
+      "thumb": "prototypes/r01-02-halftone-poster/thumb.jpg",
+      "tags": [
+        "halftone",
+        "risograph",
+        "poster",
+        "canvas",
+        "no-3d",
+        "paper"
+      ]
+    },
+    {
+      "id": "r01-01",
+      "title": "specimen-lab",
+      "concept": "コバルトの解析台で白線の剥製にされたプリンが、数字に囲まれて回り続ける",
+      "round": 1,
+      "path": "prototypes/r01-01-specimen-lab/",
+      "thumb": "prototypes/r01-01-specimen-lab/thumb.jpg",
+      "tags": [
+        "cobalt",
+        "3d",
+        "wireframe",
+        "annotation",
+        "hud",
+        "three.js"
+      ]
+    },
+    {
       "id": "r00-01",
       "title": "soda-test",
       "concept": "ハーネス動作確認用（ネオンの泡）",

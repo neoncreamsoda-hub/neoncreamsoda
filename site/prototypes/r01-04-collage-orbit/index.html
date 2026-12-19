@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeonCreamSoda — collage orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#2A2FD0;color:#fff}
+body{overflow-x:hidden;font-family:"Space Mono",monospace;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+section{position:relative;width:100%;height:100vh;overflow:hidden;background:#2A2FD0}
+.stage{position:absolute;inset:0;overflow:hidden;background:#2A2FD0}
+.abs{position:absolute}
+.mono{font-family:"Space Mono",monospace}
+.dela{font-family:"Dela Gothic One",sans-serif}
+.min{font-family:"Shippori Mincho B1",serif;font-weight:800}
+
+/* parallax layers (--p set by JS) */
+.L02{translate:0 calc(var(--p,0) * -0.2px)}
+.L05{translate:0 calc(var(--p,0) * -0.5px)}
+.L07{translate:0 calc(var(--p,0) * -0.7px)}
+.L10{translate:0 calc(var(--p,0) * -1px)}
+.L14{translate:0 calc(var(--p,0) * -1.4px)}
+.Lm03{translate:0 calc(var(--p,0) * 0.3px)}
+
+/* torn edge */
+.torn{clip-path:polygon(0 12%,4% 0,8% 10%,12% 3%,17% 11%,21% 1%,26% 9%,31% 2%,36% 12%,41% 0,46% 8%,51% 2%,56% 11%,61% 1%,66% 9%,71% 3%,76% 12%,81% 0,86% 9%,91% 2%,96% 10%,100% 1%,100% 90%,96% 100%,91% 88%,86% 98%,81% 89%,76% 100%,71% 91%,66% 99%,61% 87%,56% 97%,51% 90%,46% 100%,41% 89%,36% 98%,31% 91%,26% 100%,21% 88%,17% 97%,12% 90%,8% 100%,4% 89%,0 96%)}
+.sh{filter:drop-shadow(4px 4px 0 #0E0E0E)}
+
+/* sweets */
+.sw{display:block;width:100%;height:100%;overflow:visible;cursor:pointer;transform-origin:50% 50%}
+.sw.flash{filter:drop-shadow(3px 0 0 #E8B92A) drop-shadow(-3px 0 0 #E8B92A) drop-shadow(0 3px 0 #E8B92A) drop-shadow(0 -3px 0 #E8B92A)}
+.sat{position:absolute;left:50%;top:33%;width:var(--w);height:var(--w);margin:calc(var(--w) / -2) 0 0 calc(var(--w) / -2);will-change:transform;
+  transform:translate(calc(var(--rx) * cos(var(--a)) * cos(var(--t)) - var(--ry) * sin(var(--a)) * sin(var(--t))),calc(var(--rx) * cos(var(--a)) * sin(var(--t)) + var(--ry) * sin(var(--a)) * cos(var(--t))))}
+.o0{--rx:170px;--ry:92px;--t:-18deg}
+.o1{--rx:205px;--ry:180px;--t:6deg}
+.o2{--rx:250px;--ry:330px;--t:24deg}
+.zb{z-index:4}.zf{z-index:8}
+
+/* stars */
+.st{position:absolute;pointer-events:auto}
+.st svg{display:block;width:100%;height:100%;overflow:visible;animation:tw var(--d,1.6s) ease-in-out var(--dl,0s) infinite;transform-origin:50% 50%}
+.st .fl{fill:none;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;animation:fl var(--d,1.6s) linear var(--dl,0s) infinite}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0deg)}50%{transform:scale(1.3) rotate(45deg)}}
+@keyframes fl{0%,42%{opacity:0}50%{opacity:1}58%,100%{opacity:0}}
+.sat .st{left:0;top:0;width:100%;height:100%}
+
+.ring{position:absolute;border:1.5px solid #fff;border-radius:50%}
+.dot{position:absolute;background:#0E0E0E;border-radius:50%}
+.panel{position:absolute;background-color:#1A1FD6;background-image:radial-gradient(#fff 1.3px,transparent 1.7px);background-size:11px 11px;box-shadow:4px 4px 0 #0E0E0E}
+.lab{position:absolute;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.04em;white-space:nowrap;color:#fff}
+.lab.k{color:#0E0E0E}
+
+/* hero */
+#hero .lav{position:absolute;width:420px;height:420px;border-radius:50%;background:#9DA3F0;left:calc(50% - 180px);top:calc(33% - 195px);box-shadow:4px 4px 0 #0E0E0E;z-index:1}
+#hero .amaboshi{position:absolute;right:-300px;top:-40px;font-size:450px;line-height:1;writing-mode:vertical-rl;color:#fff;z-index:2;white-space:nowrap}
+.orb{position:absolute;left:calc(50% - 450px);top:calc(33% - 450px);width:900px;height:900px;overflow:visible;pointer-events:none}
+.orb ellipse,.orb path{fill:none;stroke:#fff;stroke-width:1}
+.moon{position:absolute;width:300px;height:300px;left:calc(50% - 150px);top:calc(33% - 150px);z-index:6;filter:drop-shadow(4px 4px 0 #0E0E0E)}
+.moon svg{width:100%;height:100%;display:block;overflow:visible}
+.moonsoda{position:absolute;width:92px;height:92px;left:calc(50% - 40px);top:calc(33% - 228px);z-index:6}
+.soda-back{position:absolute;left:12px;top:calc(33% - 178px);font-size:64px;line-height:1;color:#0E0E0E;z-index:5;transform:rotate(-8deg);white-space:nowrap;text-shadow:4px 4px 0 #fff}
+.bandrot{position:absolute;left:-30%;width:160%;top:calc(33% + 82px);height:60px;z-index:9;transform:rotate(-8deg);transform-origin:50% 50%}
+.bandrot .bfill{position:absolute;inset:0;background:#E8B92A}
+.bandrot .tf{position:absolute;left:21.5%;top:-28px;font-size:64px;line-height:1;color:#0E0E0E;white-space:nowrap}
+.bandrot .bl{position:absolute;left:22%;bottom:4px;font-size:10px;color:#0E0E0E;font-family:"Space Mono",monospace;white-space:nowrap}
+.tate{position:absolute;writing-mode:vertical-rl;font-size:12px;line-height:1.7;color:#fff;letter-spacing:.12em}
+
+/* gallery */
+#gallery .kiji{position:absolute;left:-70px;top:8%;font-size:560px;line-height:1;color:#9DA3F0;z-index:0}
+#gallery .gorb{left:calc(50% - 450px);top:calc(50% - 450px);z-index:1}
+#gallery .gsat{top:50%;z-index:2}
+#gallery .gh{position:absolute;left:38px;top:7%;font-size:46px;line-height:1;color:#E8B92A;z-index:7;text-shadow:4px 4px 0 #0E0E0E;white-space:nowrap}
+.gband{position:absolute;left:-15%;width:130%;height:40px;z-index:6;overflow:visible}
+.gband .gb{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center}
+.mq{white-space:nowrap;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.05em;animation:mq 40s linear infinite;padding-left:10px}
+.mq.rev{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.track{position:absolute;left:0;top:calc(50% - 140px);height:280px;width:10px;z-index:5;will-change:transform}
+.card{position:absolute;top:0;width:280px;height:280px;will-change:transform}
+.card .cin{position:absolute;inset:0;border-radius:50%;box-shadow:4px 4px 0 #0E0E0E}
+.card .rg{position:absolute;left:-60px;top:-60px;width:400px;height:400px;overflow:visible;pointer-events:none}
+.card .rg .ln{fill:none;stroke:#fff;stroke-width:1.5}
+.card .big{position:absolute;left:30px;top:30px;width:220px;height:220px}
+.card .poem{position:absolute;left:-4px;top:-26px;writing-mode:vertical-rl;font-size:13px;line-height:1.6;color:#fff;font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.15em;z-index:3}
+.card .cno{position:absolute;right:-6px;bottom:6px;font-size:10px;color:#0E0E0E;background:#fff;padding:1px 4px;font-family:"Space Mono",monospace}
+.spr{position:absolute;left:140px;top:140px;pointer-events:none}
+
+/* finale */
+#finale .katakana{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font-size:150px;line-height:1;color:#fff;white-space:nowrap;z-index:1}
+#finale .endl{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:11px;letter-spacing:.08em;color:#fff;z-index:4;font-family:"Space Mono",monospace}
+.fi{position:absolute;left:50%;top:50%;z-index:2;will-change:transform}
+.minimoon{position:absolute;width:80px;height:80px;left:calc(50% - 40px);top:calc(50% - 40px);z-index:3;filter:drop-shadow(4px 4px 0 #0E0E0E)}
+
+/* fixed */
+#fixed{position:fixed;inset:0;pointer-events:none;z-index:50}
+.tombo{position:absolute;width:18px;height:18px;border:0 solid #fff}
+.tombo.tl{left:8px;top:8px;border-left-width:1px;border-top-width:1px}
+.tombo.tr{right:8px;top:8px;border-right-width:1px;border-top-width:1px}
+.tombo.bl{left:8px;bottom:8px;border-left-width:1px;border-bottom-width:1px}
+.tombo.br{right:8px;bottom:8px;border-right-width:1px;border-bottom-width:1px}
+#lband{position:absolute;left:0;top:0;bottom:0;width:28px;background:#1A1FD6;overflow:hidden;box-shadow:4px 0 0 #0E0E0E}
+#lband div{writing-mode:vertical-rl;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.18em;color:#fff;white-space:nowrap;margin:0 auto;line-height:28px;width:28px}
+#barcode{position:absolute;right:14px;top:14px;width:64px;height:28px}
+#nav{position:absolute;left:36px;right:10px;bottom:22px;height:24px;display:flex;align-items:center;gap:5px;pointer-events:auto;font-family:"Space Mono",monospace;font-size:11px}
+#play{width:24px;height:24px;border-radius:50%;border:1px solid #fff;color:#fff;background:transparent;font-size:10px;padding:0;display:flex;align-items:center;justify-content:center;margin-right:4px;font-family:"Space Mono",monospace;cursor:pointer}
+#nav .n{color:#fff;padding:1px 3px;cursor:pointer;line-height:1.3}
+#nav .n.on{background:#E8B92A;color:#0E0E0E}
+#met{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40;overflow:visible}
+#met path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round}
+#noise{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+
+<!-- shared defs -->
+<svg width="0" height="0" style="position:absolute;left:0;top:0" aria-hidden="true">
+<defs>
+  <filter id="cutS" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="d" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="j"/>
+    <feFlood flood-color="#0E0E0E" result="ink"/>
+    <feComposite in="ink" in2="j" operator="in" result="sh0"/>
+    <feOffset in="sh0" dx="5" dy="5" result="shd"/>
+    <feFlood flood-color="#FFFFFF" result="wh"/>
+    <feComposite in="wh" in2="j" operator="in" result="edge"/>
+    <feMerge><feMergeNode in="shd"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="cutL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="d" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="j"/>
+    <feFlood flood-color="#0E0E0E" result="ink"/>
+    <feComposite in="ink" in2="j" operator="in" result="sh0"/>
+    <feOffset in="sh0" dx="1.9" dy="1.9" result="shd"/>
+    <feFlood flood-color="#FFFFFF" result="wh"/>
+    <feComposite in="wh" in2="j" operator="in" result="edge"/>
+    <feMerge><feMergeNode in="shd"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="slice" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"></filter>
+
+  <symbol id="star4" viewBox="0 0 100 100" overflow="visible"><path d="M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z"/></symbol>
+
+  <!-- 1 cream soda -->
+  <symbol id="s1" viewBox="0 0 100 100" overflow="visible">
+    <path d="M27 41L73 39L65 93L36 92Z" fill="#9DA3F0"/>
+    <path d="M30 54L70 52L64.5 90L37 89.5Z" fill="#1A1FD6"/>
+    <path d="M46 44L33 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="40" r="18" fill="#E8B92A"/>
+    <circle cx="63" cy="24" r="7" fill="#9B6BE0"/>
+    <path d="M63 18Q65 9 73 4" stroke="#0E0E0E" stroke-width="2.4" fill="none"/>
+    <path d="M60 58L57 84M42 66a3 3 0 1 0 0.1 0M52 76a2 2 0 1 0 0.1 0" stroke="#fff" stroke-width="1.5" fill="none"/>
+  </symbol>
+  <!-- 2 shortcake -->
+  <symbol id="s2" viewBox="0 0 100 100" overflow="visible">
+    <path d="M12 46L88 33L88 84L12 91Z" fill="#E8B92A"/>
+    <path d="M12 63L88 54L88 63L12 72Z" fill="#D8D4E8"/>
+    <path d="M12 46L88 33L80 26L10 39Z" fill="#D8D4E8"/>
+    <path d="M52 30Q50 12 62 8Q74 12 70 28Z" fill="#9B6BE0"/>
+    <path d="M58 16l1 1M64 20l1 1M60 24l1 1M16 80L40 78" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- 3 donut -->
+  <symbol id="s3" viewBox="0 0 100 100" overflow="visible">
+    <path fill-rule="evenodd" d="M50 10A41 40 0 1 1 49.9 10ZM50 39A13 12 0 1 0 50.1 39Z" fill="#E8B92A"/>
+    <path fill-rule="evenodd" d="M50 17C62 16 70 22 78 30C84 40 82 50 84 58C80 70 72 78 62 82C52 86 44 82 34 80C24 74 18 64 18 52C16 40 24 30 32 24C38 19 44 17 50 17ZM50 36A16 15 0 1 0 50.1 36Z" fill="#9B6BE0"/>
+    <path d="M30 40l5-3M66 28l4 4M72 56l5-2M40 72l-3 4M58 72l4 3M28 58l4 3M46 26l5-1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M62 44l4-3M36 50l1 5M54 30l3 2" stroke="#1A1FD6" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <!-- 4 macaron -->
+  <symbol id="s4" viewBox="0 0 100 100" overflow="visible">
+    <path d="M13 41Q14 17 50 17Q86 18 87 41Z" fill="#9B6BE0"/>
+    <path d="M15 41L85 41L83 47L17 47Z" fill="#9DA3F0"/>
+    <path d="M18 47L82 47L83 58L17 58Z" fill="#D8D4E8"/>
+    <path d="M17 58L83 58L85 63L15 63Z" fill="#9DA3F0"/>
+    <path d="M14 63L86 63Q86 85 50 85Q14 84 14 63Z" fill="#9B6BE0"/>
+    <path d="M30 28Q40 22 52 22M30 74Q38 78 46 78" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- 5 pudding -->
+  <symbol id="s5" viewBox="0 0 100 100" overflow="visible">
+    <ellipse cx="50" cy="86" rx="44" ry="9" fill="#D8D4E8"/>
+    <path d="M27 33L73 33L84 84L16 84Z" fill="#E8B92A"/>
+    <path d="M27 33Q50 21 73 33L76 46Q67 53 60 44Q52 55 44 46Q34 55 24 46Z" fill="#9B6BE0"/>
+    <path d="M30 60L26 78" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- 6 soft cream -->
+  <symbol id="s6" viewBox="0 0 100 100" overflow="visible">
+    <path d="M31 52L69 52L50 97Z" fill="#E8B92A"/>
+    <path d="M38 56L58 82M48 54L63 68M62 56L42 82M52 54L37 66" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <path d="M27 55Q25 42 40 40L60 40Q75 42 73 55Z" fill="#D8D4E8"/>
+    <path d="M32 41Q32 28 46 28L56 28Q68 30 66 41Z" fill="#9DA3F0"/>
+    <path d="M40 29Q42 16 53 8Q56 18 61 29Z" fill="#D8D4E8"/>
+    <path d="M36 48Q44 46 50 47" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- 7 cherries -->
+  <symbol id="s7" viewBox="0 0 100 100" overflow="visible">
+    <path d="M33 62Q40 30 58 13M68 58Q64 34 58 13" stroke="#0E0E0E" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M58 14Q74 2 89 13Q74 25 58 14Z" fill="#1A1FD6"/>
+    <circle cx="31" cy="70" r="17" fill="#9B6BE0"/>
+    <circle cx="69" cy="66" r="17" fill="#9B6BE0"/>
+    <path d="M22 66Q23 60 28 58M60 62Q61 56 66 54" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- 8 candy -->
+  <symbol id="s8" viewBox="0 0 100 100" overflow="visible">
+    <path d="M30 50L6 33L11 50L5 67Z" fill="#9B6BE0"/>
+    <path d="M70 50L94 33L89 50L95 67Z" fill="#9B6BE0"/>
+    <ellipse cx="50" cy="50" rx="23" ry="18" fill="#E8B92A"/>
+    <path d="M38 36Q46 50 38 64M50 32Q58 50 50 68M62 36Q70 50 62 64" stroke="#fff" stroke-width="1.5" fill="none"/>
+  </symbol>
+  <!-- 9 star cookie -->
+  <symbol id="s9" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 4C55 37 63 45 96 50C63 55 55 63 50 96C45 63 37 55 4 50C37 45 45 37 50 4Z" fill="#E8B92A"/>
+    <path d="M50 22C53 42 58 47 78 50C58 53 53 58 50 78C47 58 42 53 22 50C42 47 47 42 50 22Z" fill="#9B6BE0"/>
+    <path d="M50 40l0 .1M43 50l0 .1M57 50l0 .1M50 60l0 .1" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <!-- 10 jelly -->
+  <symbol id="s10" viewBox="0 0 100 100" overflow="visible">
+    <g stroke-linejoin="round" stroke-width="6">
+      <path d="M22 34L56 22L84 34L50 46Z" fill="#9DA3F0" stroke="#9DA3F0"/>
+      <path d="M22 34L50 46L50 88L22 76Z" fill="#9B6BE0" stroke="#9B6BE0"/>
+      <path d="M50 46L84 34L84 76L50 88Z" fill="#1A1FD6" stroke="#1A1FD6"/>
+    </g>
+    <path d="M29 44L29 66" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+<div class="stage">
+  <div class="lav L02"></div>
+
+  <div class="panel L05" style="left:-24px;top:3%;width:170px;height:120px;transform:rotate(-12deg);z-index:2"></div>
+  <div class="panel L05" style="right:-34px;top:52%;width:180px;height:140px;transform:rotate(9deg);z-index:2"></div>
+  <div class="panel L05" style="left:18px;top:66%;width:140px;height:170px;transform:rotate(-5deg);z-index:2"></div>
+  <div class="panel L05" style="left:44%;top:81%;width:210px;height:110px;transform:rotate(14deg);z-index:2"></div>
+
+  <div class="amaboshi min Lm03">甘星</div>
+
+  <svg class="orb L05" viewBox="-450 -450 900 900" style="z-index:3">
+    <g transform="rotate(-18)"><ellipse rx="170" ry="92"/></g>
+    <g transform="rotate(6)"><ellipse rx="205" ry="180"/></g>
+    <g transform="rotate(24)"><ellipse rx="250" ry="330"/></g>
+  </svg>
+
+  <div class="soda-back dela L07">Soda</div>
+
+  <div class="moon L07">
+    <svg viewBox="0 0 300 300">
+      <defs><clipPath id="mclip"><circle cx="150" cy="150" r="147"/></clipPath></defs>
+      <g clip-path="url(#mclip)">
+        <g id="moonRot">
+          <rect x="-120" y="-120" width="540" height="540" fill="#9B6BE0"/>
+          <path d="M150 -120C150 30 218 84 150 150C82 216 150 270 150 420L420 420L420 -120Z" fill="#E8B92A"/>
+        </g>
+      </g>
+      <circle cx="150" cy="150" r="147" fill="none" stroke="#fff" stroke-width="6"/>
+    </svg>
+  </div>
+  <div class="moonsoda L07"><svg class="sw" viewBox="0 0 100 100"><use href="#s1" width="100" height="100" filter="url(#cutS)"/></svg></div>
+
+  <svg class="orb L05" viewBox="-450 -450 900 900" style="z-index:7">
+    <g transform="rotate(-18)"><path d="M-170 0A170 92 0 0 0 170 0"/></g>
+    <g transform="rotate(6)"><path d="M-205 0A205 180 0 0 0 205 0"/></g>
+    <g transform="rotate(24)"><path d="M-250 0A250 330 0 0 0 250 0"/></g>
+  </svg>
+
+  <!-- orbit sweets -->
+  <div class="sat o0 zf L10" data-o="0" data-a="20" style="--a:20deg;--w:72px"><svg class="sw" viewBox="0 0 100 100"><use href="#s2" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o0 zb L10" data-o="0" data-a="200" style="--a:200deg;--w:72px"><svg class="sw" viewBox="0 0 100 100"><use href="#s3" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o1 zf L10" data-o="1" data-a="80" style="--a:80deg;--w:80px"><svg class="sw" viewBox="0 0 100 100"><use href="#s4" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o1 zb L10" data-o="1" data-a="200" data-spin="1" style="--a:200deg;--w:80px"><svg class="sw" viewBox="0 0 100 100"><use href="#s9" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o1 zb L10" data-o="1" data-a="320" style="--a:320deg;--w:80px"><svg class="sw" viewBox="0 0 100 100"><use href="#s6" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o2 zf L10" data-o="2" data-a="10" style="--a:10deg;--w:88px"><svg class="sw" viewBox="0 0 100 100"><use href="#s7" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o2 zf L10" data-o="2" data-a="100" data-spin="-1" style="--a:100deg;--w:88px"><svg class="sw" viewBox="0 0 100 100"><use href="#s8" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o2 zb L10" data-o="2" data-a="190" style="--a:190deg;--w:88px"><svg class="sw" viewBox="0 0 100 100"><use href="#s5" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <div class="sat o2 zb L10" data-o="2" data-a="280" style="--a:280deg;--w:88px"><svg class="sw" viewBox="0 0 100 100"><use href="#s10" width="100" height="100" filter="url(#cutS)"/></svg></div>
+  <!-- orbit markers -->
+  <div class="sat o0 zf L10" data-o="0" data-a="110" style="--a:110deg;--w:12px"><div class="dot" style="inset:0;background:#fff"></div></div>
+  <div class="sat o1 zf L10" data-o="1" data-a="140" style="--a:140deg;--w:14px"><div class="dot" style="inset:0"></div></div>
+  <div class="sat o2 zf L10" data-o="2" data-a="235" style="--a:235deg;--w:22px"><div class="ring" style="inset:0"></div></div>
+  <div class="sat o1 zf L10" data-o="1" data-a="20" style="--a:20deg;--w:20px"><div class="st"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div></div>
+  <div class="sat o2 zf L10" data-o="2" data-a="330" style="--a:330deg;--w:24px"><div class="st"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div></div>
+
+  <!-- rings / dots -->
+  <div class="ring L05" style="left:2%;top:19%;width:70px;height:70px;z-index:3"></div>
+  <div class="ring L10" style="left:76%;top:57%;width:92px;height:92px;z-index:8"></div>
+  <div class="ring L10" style="left:30%;top:69%;width:52px;height:52px;z-index:8"></div>
+  <div class="ring L05" style="left:58%;top:88%;width:64px;height:64px;z-index:3"></div>
+  <div class="ring L14" style="left:86%;top:3%;width:48px;height:48px;z-index:10"></div>
+  <div class="ring L14" style="left:10%;top:48%;width:30px;height:30px;z-index:10"></div>
+  <div class="dot L10" style="left:24%;top:23%;width:14px;height:14px;z-index:8"></div>
+  <div class="dot L10" style="left:78%;top:40%;width:10px;height:10px;z-index:8"></div>
+  <div class="dot L05" style="left:12%;top:57%;width:20px;height:20px;z-index:3"></div>
+  <div class="dot L10" style="left:90%;top:72%;width:16px;height:16px;z-index:8"></div>
+  <div class="dot L14" style="left:46%;top:83%;width:12px;height:12px;z-index:10"></div>
+  <div class="dot L14" style="left:68%;top:12%;width:8px;height:8px;z-index:10"></div>
+  <div class="dot" style="left:52%;top:62%;width:26px;height:26px;z-index:3;background:#E8B92A;box-shadow:3px 3px 0 #0E0E0E"></div>
+  <div class="dot L10" style="left:16%;top:88%;width:30px;height:30px;z-index:8;background:#9B6BE0;box-shadow:3px 3px 0 #0E0E0E"></div>
+
+  <!-- yellow band + title front -->
+  <div class="bandrot L14" id="band">
+    <div class="sh" style="position:absolute;inset:0"><div class="bfill torn"></div></div>
+    <div class="tf dela">NeonCream</div>
+    <div class="bl">SWEET ARCHIVE / ORBIT 01–03 / 0.618 AU / N°0001–0010</div>
+  </div>
+
+  <!-- small vertical text -->
+  <div class="tate min L10" style="left:36px;top:27%;z-index:8">よるのそらに<br>おかしのかんを<br>ひっくりかえした</div>
+  <div class="tate min L14" style="right:16px;top:60%;z-index:10;font-size:11px;color:#0E0E0E">ほしのおかし　じゅっこ</div>
+
+  <!-- labels -->
+  <div class="lab L10" style="left:36px;top:2.6%;z-index:10">ORBIT 01 / 0.382 AU</div>
+  <div class="lab L10" style="left:52%;top:12.5%;z-index:10">ORBIT 02 / 0.618 AU</div>
+  <div class="lab L10" style="left:36px;top:56%;z-index:10">ORBIT 03 / 1.000 AU</div>
+  <div class="lab k L10" style="left:49%;top:70%;z-index:10;background:#fff;padding:0 3px">SWEET No.01 — CREAM SODA</div>
+  <div class="lab L14" style="right:12px;top:49%;z-index:10">RA 04h21m / DEC +18°</div>
+  <div class="lab L10" style="left:36px;top:79%;z-index:10">x:0.0234 y:-1.902</div>
+  <div class="lab L14" style="left:58%;top:93.5%;z-index:10">MAG -1.3 / P=4.2s</div>
+  <div class="lab L05" style="left:40%;top:46%;z-index:3">θ 018° / e 0.62</div>
+  <div class="lab k L14" style="left:8%;top:38%;z-index:10;background:#E8B92A;padding:0 3px">▶ 01 / 10</div>
+
+  <!-- stars -->
+  <div class="st L14" style="left:8%;top:6%;width:34px;height:34px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:22%;top:15%;width:14px;height:14px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:70%;top:4%;width:22px;height:22px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:84%;top:13%;width:42px;height:42px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:60%;top:21%;width:12px;height:12px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:14%;top:31%;width:26px;height:26px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:86%;top:30%;width:16px;height:16px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:40%;top:8%;width:10px;height:10px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:4%;top:45%;width:46px;height:46px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:91%;top:44%;width:20px;height:20px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:30%;top:52%;width:14px;height:14px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:72%;top:55%;width:30px;height:30px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:18%;top:61%;width:12px;height:12px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:54%;top:65%;width:48px;height:48px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:86%;top:66%;width:14px;height:14px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:10%;top:74%;width:22px;height:22px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:40%;top:75%;width:16px;height:16px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:66%;top:78%;width:26px;height:26px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:26%;top:86%;width:38px;height:38px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:80%;top:86%;width:12px;height:12px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:50%;top:91%;width:20px;height:20px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:93%;top:79%;width:28px;height:28px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:34%;top:40%;width:9px;height:9px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:62%;top:45%;width:11px;height:11px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#0E0E0E"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:47%;top:29%;width:18px;height:18px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+  <div class="st L14" style="left:3%;top:90%;width:16px;height:16px;z-index:10"><svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="#fff"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg></div>
+</div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+<div class="stage">
+  <div class="kiji min">軌</div>
+  <svg class="orb gorb" viewBox="-450 -450 900 900">
+    <g transform="rotate(-18)"><ellipse rx="170" ry="92"/></g>
+    <g transform="rotate(6)"><ellipse rx="205" ry="180"/></g>
+    <g transform="rotate(24)"><ellipse rx="250" ry="330"/></g>
+  </svg>
+  <div class="panel" style="right:-40px;top:14%;width:150px;height:110px;transform:rotate(8deg);z-index:1"></div>
+  <div class="panel" style="left:-30px;bottom:10%;width:170px;height:100px;transform:rotate(-10deg);z-index:1"></div>
+  <div class="gh dela">ホシノオカシ</div>
+  <div class="lab" style="left:40px;top:14.5%;z-index:7">CONSTELLATION SHELF / 10 OBJECTS / SCROLL → ORBIT</div>
+  <div class="gband" style="top:calc(50% - 178px);transform:rotate(-2deg)"><div class="sh" style="position:absolute;inset:0"><div class="gb torn" style="background:#E8B92A;color:#0E0E0E"><div class="mq" id="mqTop"></div></div></div></div>
+  <div class="track" id="track"></div>
+  <div class="gband" style="top:calc(50% + 142px);transform:rotate(1.5deg)"><div class="sh" style="position:absolute;inset:0"><div class="gb torn" style="background:#9B6BE0;color:#fff"><div class="mq rev" id="mqBot"></div></div></div></div>
+  <div class="lab" style="right:14px;bottom:13%;z-index:7">RA 11h02m / DEC -04° / SHELF 02</div>
+</div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale">
+<div class="stage" id="finStage">
+  <div class="katakana dela">ネオンクリームソーダ</div>
+  <div class="minimoon"><svg viewBox="0 0 300 300" style="width:100%;height:100%;display:block;overflow:visible">
+    <defs><clipPath id="mclip2"><circle cx="150" cy="150" r="140"/></clipPath></defs>
+    <g clip-path="url(#mclip2)"><rect x="0" y="0" width="300" height="300" fill="#9B6BE0"/><path d="M150 -10C150 60 210 100 150 150C90 200 150 240 150 310L310 310L310 -10Z" fill="#E8B92A"/></g>
+    <circle cx="150" cy="150" r="140" fill="none" stroke="#fff" stroke-width="20"/>
+  </svg></div>
+  <div class="endl">END OF ORBIT — 10 SWEETS ARCHIVED</div>
+</div>
+</section>
+
+<!-- meteors -->
+<svg id="met"></svg>
+
+<!-- fixed UI -->
+<div id="fixed">
+  <div id="lband"><div>NEONCREAMSODA — SWEET ARCHIVE — NEONCREAMSODA — SWEET ARCHIVE — NEONCREAMSODA — SWEET ARCHIVE — NEONCREAMSODA — SWEET ARCHIVE — </div></div>
+  <div class="tombo tl"></div><div class="tombo tr"></div><div class="tombo bl"></div><div class="tombo br"></div>
+  <svg id="barcode" viewBox="0 0 64 28"><rect width="64" height="28" fill="#fff"/><g fill="#0E0E0E">
+    <rect x="3" y="3" width="1" height="22"/><rect x="5" y="3" width="3" height="22"/><rect x="10" y="3" width="1" height="22"/><rect x="12" y="3" width="2" height="22"/><rect x="16" y="3" width="1" height="22"/><rect x="19" y="3" width="4" height="22"/><rect x="24" y="3" width="1" height="22"/><rect x="27" y="3" width="2" height="22"/><rect x="31" y="3" width="1" height="22"/><rect x="33" y="3" width="3" height="22"/><rect x="38" y="3" width="1" height="22"/><rect x="41" y="3" width="2" height="22"/><rect x="45" y="3" width="1" height="22"/><rect x="48" y="3" width="4" height="22"/><rect x="54" y="3" width="1" height="22"/><rect x="57" y="3" width="2" height="22"/><rect x="60" y="3" width="1" height="22"/>
+  </g></svg>
+  <div id="nav"><button id="play" type="button">▶</button></div>
+</div>
+<div id="noise"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const R=(a,b)=>a+Math.random()*(b-a);
+const DEG=Math.PI/180;
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+const S={extra:0,p:0,moon:0,band:-8,gx:400,ft:0};
+const STEP=187, GX0=400, GX1=-(9*STEP)-320;
+const NAMES=['CREAM SODA','SHORTCAKE','DONUT','MACARON','PUDDING','SOFT CREAM','CHERRIES','CANDY','STAR COOKIE','JELLY'];
+const POEMS=[['とけるまえに','ほしになる'],['いちごのいろを','わすれた'],['あなのむこうに','つきがある'],['はさまれた','よるのクリーム'],['ゆれるたびに','しずかになる'],['うずをまいて','そらへのぼる'],['ふたつで','ひとつのきどう'],['ねじれたまま','ひかっている'],['かじられた','よっつのかど'],['ぷるんと','ふるえるほし']];
+const COLS=['#9B6BE0','#1A1FD6','#E8B92A'];
+const pad=n=>String(n).padStart(2,'0');
+const swSVG=(n,f)=>`<svg class="sw" viewBox="0 0 100 100"><use href="#s${n}" width="100" height="100" filter="url(#${f})"/></svg>`;
+const starSVG=c=>`<svg viewBox="0 0 100 100"><use href="#star4" width="100" height="100" fill="${c}"/><path class="fl" d="M50 -50V150M-50 50H150"/></svg>`;
+function randStar(el){el.style.setProperty('--d',R(.8,2.4).toFixed(2)+'s');el.style.setProperty('--dl',(-R(0,2.4)).toFixed(2)+'s');}
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+const navN=[];
+for(let i=0;i<10;i++){const s=document.createElement('span');s.className='n'+(i===0?' on':'');s.textContent=pad(i+1);s.dataset.i=i;nav.appendChild(s);navN.push(s);}
+let navCur=0;
+function setNav(i){if(i===navCur)return;navN[navCur].classList.remove('on');navN[i].classList.add('on');navCur=i;}
+
+/* ---------- marquee ---------- */
+let mq='';
+for(let i=0;i<10;i++){mq+=`SWEET No.${pad(i+1)} — ${NAMES[i]} — ORBIT PERIOD ${(1.6+i*0.7).toFixed(1)}s — MAG ${(-2.4+i*0.37).toFixed(1)} ✦ `;}
+document.getElementById('mqTop').textContent=mq+mq;
+document.getElementById('mqBot').textContent=mq+mq;
+
+/* ---------- gallery cards ---------- */
+const track=document.getElementById('track');
+const cards=[];
+for(let i=0;i<10;i++){
+  const el=document.createElement('div');el.className='card';el.style.left=(i*STEP)+'px';
+  const et=R(-28,28).toFixed(1), tilt=R(-12,12);
+  let sats='';
+  const ns=3+(i%3);
+  for(let k=0;k<ns;k++){
+    const a=k*(360/ns)+R(-20,20), x=165*Math.cos(a*DEG), y=165*Math.sin(a*DEG);
+    const ty=(i+k)%3;
+    if(ty===0)sats+=`<use href="#star4" x="${(x-11).toFixed(1)}" y="${(y-11).toFixed(1)}" width="22" height="22" fill="${k%2?'#0E0E0E':'#fff'}"/>`;
+    else if(ty===1)sats+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#E8B92A"/>`;
+    else sats+=`<rect x="${(x-8).toFixed(1)}" y="${(y-3).toFixed(1)}" width="16" height="6" rx="3" fill="#fff" transform="rotate(${(a+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  el.innerHTML=`<div class="cin" style="background:${COLS[i%3]}"></div>
+  <svg class="rg" viewBox="-200 -200 400 400"><path class="ln" transform="rotate(${et})" d="M-192 0A192 56 0 0 1 192 0"/></svg>
+  <div class="big">${swSVG(i+1,'cutL')}</div>
+  <svg class="rg" viewBox="-200 -200 400 400"><path class="ln" transform="rotate(${et})" d="M-192 0A192 56 0 0 0 192 0"/><g class="sats"><circle class="ln" r="165"/>${sats}</g></svg>
+  <div class="poem">${POEMS[i][0]}<br>${POEMS[i][1]}</div><div class="cno">SWEET No.${pad(i+1)}</div>`;
+  track.appendChild(el);
+  cards.push({el,i,tilt,s:1,ang:R(0,360),sats:el.querySelector('.sats'),active:false});
+  el.style.transform=`rotate(${tilt.toFixed(1)}deg)`;
+}
+track.style.transform=`translateX(${GX0}px)`;
+
+/* ---------- orbit systems ---------- */
+const ORB=[{rx:170,ry:92,tilt:-18,sp:18,dir:1},{rx:205,ry:180,tilt:6,sp:11.25,dir:1},{rx:250,ry:330,tilt:24,sp:7.2,dir:-1}];
+const heroStage=document.querySelector('#hero .stage');
+const galStage=document.querySelector('#gallery .stage');
+const finStage=document.getElementById('finStage');
+const hero={stage:heroStage,cxF:.5,cyF:.33,items:[],zb:4,zf:8};
+heroStage.querySelectorAll('.sat').forEach(el=>hero.items.push({el,o:+el.dataset.o,a0:+el.dataset.a,spin:+(el.dataset.spin||0),z:-1}));
+const gal={stage:galStage,cxF:.5,cyF:.5,items:[],zb:2,zf:2};
+function addSat(sys,inner,o,a0,w,spin){
+  const el=document.createElement('div');el.className='sat gsat';el.style.setProperty('--w',w+'px');
+  el.style.width=el.style.height=w+'px';el.style.margin=`${-w/2}px 0 0 ${-w/2}px`;el.innerHTML=inner;
+  sys.stage.appendChild(el);const it={el,o,a0,spin:spin||0,z:-1};sys.items.push(it);return it;
+}
+[[0,30,'d'],[0,210,'s'],[1,100,'s'],[1,260,'d'],[2,0,'s'],[2,140,'r'],[2,250,'s']].forEach(([o,a,t])=>{
+  let h=t==='d'?'<div class="dot" style="inset:0;background:#fff"></div>':t==='r'?'<div class="ring" style="inset:0"></div>':`<div class="st">${starSVG('#0E0E0E')}</div>`;
+  addSat(gal,h,o,a,t==='s'?22:12);
+});
+function orbitPos(o,a){const r=a*DEG,lx=o.rx*Math.cos(r),ly=o.ry*Math.sin(r),t=o.tilt*DEG;return[lx*Math.cos(t)-ly*Math.sin(t),lx*Math.sin(t)+ly*Math.cos(t),ly];}
+function updSys(sys,t,extra){
+  for(const it of sys.items){
+    const o=ORB[it.o];const a=it.a0+o.dir*(o.sp*t+extra);
+    let [x,y,ly]=orbitPos(o,a);
+    if(it.join){const k=it.join.k;x=it.join.x+(x-it.join.x)*k;y=it.join.y+(y-it.join.y)*k;}
+    const rot=it.spin?t*150*it.spin:0;
+    it.el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg)`;
+    const z=ly>0?sys.zf:sys.zb;if(z!==it.z){it.el.style.zIndex=z;it.z=z;}
+  }
+}
+
+/* ---------- finale items ---------- */
+const fitems=[];
+function addFi(html,w,h,x,y,rot){
+  const el=document.createElement('div');el.className='fi';el.style.width=w+'px';el.style.height=h+'px';el.style.margin=`${-h/2}px 0 0 ${-w/2}px`;el.innerHTML=html;
+  finStage.appendChild(el);
+  const it={el,r0:Math.hypot(x,y),a0:Math.atan2(y,x)/DEG,rot0:rot};fitems.push(it);return it;
+}
+(function buildFinale(){
+  const W=390,H=844;
+  const rp=()=>[R(-W*.55,W*.55),R(-H*.5,H*.5)];
+  for(let i=1;i<=10;i++){const [x,y]=rp();addFi(swSVG(i,'cutS'),60,60,x,y,R(-20,20));}
+  for(let i=0;i<18;i++){const [x,y]=rp();const s=R(10,40);const it=addFi(`<div class="st" style="inset:0">${starSVG(Math.random()<.5?'#fff':'#0E0E0E')}</div>`,s,s,x,y,0);randStar(it.el.firstChild);}
+  for(let i=0;i<7;i++){const [x,y]=rp();addFi(`<div class="sh" style="position:absolute;inset:0"><div class="torn" style="position:absolute;inset:0;background:${i%2?'#9B6BE0':'#E8B92A'}"></div></div>`,R(80,150),R(18,30),x,y,R(-30,30));}
+  for(let i=0;i<7;i++){const [x,y]=rp();const s=R(30,90);addFi('<div class="ring" style="inset:0"></div>',s,s,x,y,0);}
+  for(let i=0;i<7;i++){const [x,y]=rp();const s=R(8,22);addFi(`<div class="dot" style="inset:0;background:${i%3?'#0E0E0E':'#E8B92A'}"></div>`,s,s,x,y,0);}
+  for(let i=0;i<3;i++){const [x,y]=rp();addFi('<div class="panel" style="inset:0"></div>',R(80,130),R(60,100),x,y,R(-15,15));}
+})();
+let finLast=-1,finFired=false;
+function updFin(){
+  if(S.ft===finLast)return;finLast=S.ft;
+  const u=S.ft, t=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  for(const it of fitems){
+    const a=(it.a0+540*t)*DEG,r=it.r0*(1-t);
+    it.el.style.transform=`translate3d(${(r*Math.cos(a)).toFixed(1)}px,${(r*Math.sin(a)).toFixed(1)}px,0) rotate(${(it.rot0+540*t).toFixed(1)}deg) scale(${(1-.92*t).toFixed(3)})`;
+  }
+  if(u>=.97&&!finFired){finFired=true;radial();}
+}
+
+/* random star timings */
+document.querySelectorAll('.st').forEach(randStar);
+
+/* ---------- meteors ---------- */
+const met=document.getElementById('met');
+function meteor(x1,y1,x2,y2,dur){
+  dur=dur||600;
+  const p=document.createElementNS(NS,'path');
+  const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,b=R(-.22,.22);
+  p.setAttribute('d',`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(mx-dy*b).toFixed(1)} ${(my+dx*b).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+  met.appendChild(p);
+  const L=p.getTotalLength(),seg=R(120,260);
+  p.style.strokeDasharray=`${seg} ${L+seg}`;p.style.strokeDashoffset=seg;
+  const h=document.createElementNS(NS,'use');h.setAttribute('href','#star4');h.setAttribute('width','14');h.setAttribute('height','14');h.setAttribute('fill','#fff');met.appendChild(h);
+  const t0=performance.now();
+  (function f(now){
+    const u=Math.min(1,(now-t0)/dur),d=u*(L+seg);
+    p.style.strokeDashoffset=seg-d;
+    if(d<=L){const pt=p.getPointAtLength(d);h.setAttribute('x',(pt.x-7).toFixed(1));h.setAttribute('y',(pt.y-7).toFixed(1));}else h.style.display='none';
+    if(u<1)requestAnimationFrame(f);else{p.remove();h.remove();}
+  })(t0);
+}
+function edgeMeteor(){
+  const W=innerWidth,H=innerHeight;
+  if(Math.random()<.5){const fromL=Math.random()<.5;meteor(fromL?-20:W+20,R(0,H*.8),fromL?W+20:-20,R(0,H),600);}
+  else meteor(R(0,W),-20,R(-W*.3,W*1.3),H+20,600);
+}
+(function loopMet(){setTimeout(()=>{edgeMeteor();loopMet();},R(3000,6000));})();
+setTimeout(edgeMeteor,900);
+function meteorFrom(x,y){const a=R(0,360)*DEG,d=Math.max(innerWidth,innerHeight)*1.1;meteor(x,y,x+Math.cos(a)*d,y+Math.sin(a)*d,600);}
+function radial(){
+  const cx=innerWidth/2,cy=innerHeight/2;
+  for(let i=0;i<24;i++){const a=(i*15+R(-4,4))*DEG,d=R(500,800);meteor(cx,cy,cx+Math.cos(a)*d,cy+Math.sin(a)*d,R(600,900));}
+}
+
+/* ---------- slice glitch ---------- */
+const sliceF=document.getElementById('slice');
+function activeStage(){
+  const cy=innerHeight/2;
+  for(const s of [heroStage,galStage,finStage]){const r=s.getBoundingClientRect();if(r.top<=cy&&r.bottom>=cy)return s;}
+  return heroStage;
+}
+let sliceTO=0;
+function slice(){
+  const st=activeStage(),w=st.offsetWidth,h=st.offsetHeight;
+  const n=3+Math.floor(Math.random()*3);let s='',m='<feMergeNode in="SourceGraphic"/>';
+  for(let i=0;i<n;i++){
+    const y=R(0,h-40),hh=R(24,h/5),dx=(Math.random()<.5?-1:1)*R(6,12);
+    s+=`<feFlood flood-color="#2A2FD0" x="0" y="${y.toFixed(0)}" width="${w}" height="${hh.toFixed(0)}" result="f${i}"/><feOffset in="SourceGraphic" dx="${dx.toFixed(1)}" dy="0" x="0" y="${y.toFixed(0)}" width="${w}" height="${hh.toFixed(0)}" result="o${i}"/>`;
+    m+=`<feMergeNode in="f${i}"/><feMergeNode in="o${i}"/>`;
+  }
+  sliceF.innerHTML=s+`<feMerge>${m}</feMerge>`;
+  [heroStage,galStage,finStage].forEach(x=>x.style.filter='');
+  st.style.filter='url(#slice)';
+  clearTimeout(sliceTO);sliceTO=setTimeout(()=>{st.style.filter='';},150);
+}
+
+/* ---------- sprinkles ---------- */
+function burst(c){
+  for(let k=0;k<20;k++){
+    const d=document.createElement('div');d.className='spr';
+    const cap=Math.random()<.5,col=Math.random()<.5?'#fff':'#E8B92A';
+    const w=cap?4:R(5,8),h=cap?R(10,15):w;
+    d.style.cssText+=`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;background:${col};border-radius:${cap?'3px':'50%'};z-index:4`;
+    c.el.appendChild(d);
+    const a=R(0,360)*DEG,r=R(140,230);
+    if(hasG){gsap.fromTo(d,{x:0,y:0,rotation:R(0,180),scale:.4},{x:Math.cos(a)*r,y:Math.sin(a)*r,rotation:'+='+R(90,360),scale:1,duration:R(.5,.8),ease:'power3.out',onComplete:()=>gsap.to(d,{scale:0,duration:.3,delay:R(.2,.6),onComplete:()=>d.remove()})});}
+    else setTimeout(()=>d.remove(),600);
+  }
+}
+
+/* ---------- main loop ---------- */
+const band=document.getElementById('band');
+const moonRot=document.getElementById('moonRot');
+let tNow=0,lastNow=performance.now(),lastP=-1,activeCard=-1,auto=false;
+const T0=performance.now();
+function vis(st){const r=st.getBoundingClientRect();return r.bottom>-50&&r.top<innerHeight+50;}
+function loop(now){
+  const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;tNow=(now-T0)/1000;
+  if(vis(heroStage)){
+    if(S.p!==lastP){heroStage.style.setProperty('--p',S.p.toFixed(1));lastP=S.p;}
+    band.style.transform=`rotate(${S.band.toFixed(2)}deg)`;
+    moonRot.setAttribute('transform',`rotate(${S.moon.toFixed(2)} 150 150)`);
+    updSys(hero,tNow,S.extra);
+  }
+  if(vis(galStage)){
+    updSys(gal,tNow,0);
+    track.style.transform=`translate3d(${S.gx.toFixed(1)}px,0,0)`;
+    const W=galStage.offsetWidth;let best=-1,bd=1e9;
+    for(const c of cards){
+      const cx=S.gx+c.i*STEP+140;
+      const rot=c.tilt+4*Math.sin(cx/55);
+      c.el.style.transform=`rotate(${rot.toFixed(2)}deg) scale(${c.s.toFixed(3)})`;
+      c.ang+=dt*30*(c.active?3:1);
+      c.sats.setAttribute('transform',`rotate(${c.ang.toFixed(1)})`);
+      const dd=Math.abs(cx-W/2);if(dd<bd){bd=dd;best=c.i;}
+    }
+    if(bd>STEP/2)best=-1;
+    if(best!==activeCard){
+      if(activeCard>=0){const o=cards[activeCard];o.active=false;if(hasG)gsap.to(o,{s:1,duration:.4,ease:'power2.out'});else o.s=1;}
+      if(best>=0){const c=cards[best];c.active=true;c.el.style.zIndex=20;cards.forEach(x=>{if(x!==c)x.el.style.zIndex='';});if(hasG)gsap.to(c,{s:1.15,duration:.45,ease:'back.out(3)'});else c.s=1.15;burst(c);setNav(best);}
+      activeCard=best;
+    }
+  }else if(vis(heroStage)&&heroStage.getBoundingClientRect().top>-innerHeight*.5){setNav(0);}
+  if(vis(finStage))updFin();
+  if(auto){window.scrollBy(0,1.8);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)toggleAuto(false);}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- taps ---------- */
+let tapCount=0;
+function poke(sw){
+  if(hasG){gsap.killTweensOf(sw);gsap.timeline().set(sw,{transformOrigin:'50% 50%'}).to(sw,{scale:.85,duration:.08}).to(sw,{scale:1.2,duration:.12,ease:'power2.out'}).to(sw,{scale:1,duration:.4,ease:'elastic.out(1,.45)'});}
+  sw.classList.add('flash');setTimeout(()=>sw.classList.remove('flash'),260);
+  const r=sw.getBoundingClientRect();meteorFrom(r.left+r.width/2,r.top+r.height/2);
+}
+function joinTween(it){
+  const t0=performance.now();it.join.k=0;
+  (function f(now){const u=Math.min(1,(now-t0)/1000);it.join.k=1-Math.pow(1-u,3);if(u<1)requestAnimationFrame(f);else delete it.join;})(t0);
+}
+function spawnStar(x,y){
+  if(tapCount>=30)return;
+  const st=activeStage();const r=st.getBoundingClientRect();
+  const size=R(16,34),col=Math.random()<.5?'#fff':'#0E0E0E';
+  if(st===finStage){
+    const lx=x-r.left-r.width/2,ly=y-r.top-r.height/2,u=S.ft,t=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    const it=addFi(`<div class="st" style="inset:0">${starSVG(col)}</div>`,size,size,0,0,0);
+    const rr=Math.hypot(lx,ly);it.r0=t<.95?rr/(1-t):rr;it.a0=Math.atan2(ly,lx)/DEG-540*t;it.el.style.zIndex=3;
+    randStar(it.el.firstChild);finLast=-1;tapCount++;return;
+  }
+  const sys=st===heroStage?hero:gal;
+  const lx=x-r.left-r.width*sys.cxF,ly=y-r.top-r.height*sys.cyF+(sys===hero?S.p:0);
+  const extra=sys===hero?S.extra:0;
+  let bo=0,ba=0,bd=1e9;
+  for(let o=0;o<3;o++)for(let a=0;a<360;a+=5){const [px,py]=orbitPos(ORB[o],a);const d=(px-lx)**2+(py-ly)**2;if(d<bd){bd=d;bo=o;ba=a;}}
+  const O=ORB[bo];const a0=ba-O.dir*(O.sp*tNow+extra);
+  const it=addSat(sys,`<div class="st">${starSVG(col)}</div>`,bo,a0,size);
+  if(sys===hero)it.el.classList.add('L10');
+  randStar(it.el.firstChild);
+  it.join={x:lx,y:ly,k:0};joinTween(it);
+  tapCount++;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#nav'))return;
+  const sw=e.target.closest('.sw');
+  if(sw){poke(sw);return;}
+  spawnStar(e.clientX,e.clientY);
+});
+
+/* ---------- play ---------- */
+const play=document.getElementById('play');
+function toggleAuto(v){auto=v;play.textContent=v?'■':'▶';}
+play.addEventListener('click',()=>toggleAuto(!auto));
+
+if(!hasG)return;
+
+/* ---------- GSAP / ScrollTrigger ---------- */
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ignoreMobileResize:true});
+gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=250%',pin:true,scrub:.6}})
+  .to(S,{extra:720,p:420,moon:-90,band:4,ease:'none'});
+const galTl=gsap.timeline({scrollTrigger:{trigger:'#gallery',start:'top top',end:'+=350%',pin:true,scrub:.6}})
+  .fromTo(S,{gx:GX0},{gx:GX1,ease:'none'});
+gsap.timeline({scrollTrigger:{trigger:'#finale',start:'top top',end:'+=100%',pin:true,scrub:.6}})
+  .to(S,{ft:1,ease:'none'});
+
+let lastBurst=0;
+ScrollTrigger.create({start:0,end:'max',onUpdate:self=>{
+  const v=Math.abs(self.getVelocity()),now=performance.now();
+  if(v>2600&&now-lastBurst>450){
+    lastBurst=now;
+    const n=3+Math.floor(Math.random()*3);
+    for(let i=0;i<n;i++)setTimeout(edgeMeteor,i*60);
+    slice();
+  }
+}});
+
+nav.addEventListener('click',e=>{
+  const n=e.target.closest('.n');if(!n)return;
+  const i=+n.dataset.i,st=galTl.scrollTrigger,W=galStage.offsetWidth;
+  const targetX=W/2-140-i*STEP;
+  const prog=Math.min(1,Math.max(0,(targetX-GX0)/(GX1-GX0)));
+  window.scrollTo({top:st.start+prog*(st.end-st.start),behavior:'smooth'});
+});
+})();
+</script>
+</body>
+</html>
