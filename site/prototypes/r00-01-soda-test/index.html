@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeonCreamSoda — r00-01 動作テスト</title>
+<style>
+  html,body { margin:0; height:100%; background:#14001f; overflow:hidden; }
+  canvas { position:fixed; inset:0; }
+  h1 { position:fixed; left:0; right:0; top:38%; margin:0; text-align:center; font:900 13vw/1 sans-serif;
+       color:#fff; text-shadow:0 0 8px #ff4fd8,0 0 24px #ff4fd8,0 0 48px #4fffd2; letter-spacing:-.04em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<h1>Neon<br>Cream<br>Soda</h1>
+<script>
+// ハーネスの動作確認用サンプル（ソーダの泡）。不要になったら削除可
+const c = document.getElementById('c'), x = c.getContext('2d');
+let W, H, bubbles = [];
+const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+addEventListener('resize', resize); resize();
+for (let i = 0; i < 90; i++) bubbles.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 14, v: .0008 + Math.random() * .003, h: Math.random() < .5 ? 310 : 165 });
+(function loop() {
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#2a0040'); g.addColorStop(1, '#00382f');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (const b of bubbles) {
+    b.y -= b.v; if (b.y < -0.05) { b.y = 1.05; b.x = Math.random(); }
+    x.beginPath(); x.arc(b.x * W + Math.sin(b.y * 20) * 6, b.y * H, b.r, 0, 7);
+    x.strokeStyle = `hsla(${b.h},100%,70%,.9)`; x.lineWidth = 2; x.shadowBlur = 12; x.shadowColor = x.strokeStyle; x.stroke();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

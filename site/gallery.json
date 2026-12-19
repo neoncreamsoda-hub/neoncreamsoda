@@ -1,0 +1,17 @@
+{
+  "siteUrl": "https://YOUR_GITHUB_NAME.github.io/neoncreamsoda/",
+  "repo": "YOUR_GITHUB_NAME/neoncreamsoda",
+  "items": [
+    {
+      "id": "r00-01",
+      "title": "soda-test",
+      "concept": "ハーネス動作確認用（ネオンの泡）",
+      "round": 0,
+      "path": "prototypes/r00-01-soda-test/",
+      "thumb": "",
+      "tags": [
+        "test"
+      ]
+    }
+  ]
+}

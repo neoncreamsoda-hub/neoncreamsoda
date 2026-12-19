@@ -1,0 +1,10 @@
+# 他人の画像は公開しない（分析メモ references/notes/ と sites.md は公開OK）
+references/images/*
+references/inbox/*
+!references/images/.gitkeep
+!references/inbox/.gitkeep
+
+node_modules/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
