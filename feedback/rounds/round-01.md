@@ -20,4 +20,16 @@
 | r01-06 | jelly-gravity | 冒険 | まだ試していない方向：ぷるぷるのゼリーやマカロンが物理演算で降り積もる箱。タップや端末の傾きで転がり、ぶつかって揺れる | パステル・キャンディ色 / 全画面の箱 / 物理演算・ソフトボディ / ぷるんとしたツヤ |
 
 ## 結果
-（publisher 完了後に追記）
+公開: https://neoncreamsoda-hub.github.io/neoncreamsoda/ （commit 300a416）
+6件とも 390x844 でエラー0・真っ白なし（Playwright確認、サムネあり）。タッチ・傾き・効果音は実機未確認。
+
+| ID | 枠 | 一言 | URL |
+|---|---|---|---|
+| r01-01 specimen-lab | 深掘り | コバルト地に白線の3Dスイーツ標本5種。0.5°刻みのカクつく回転、注釈が黄緑でLOCK | prototypes/r01-01-specimen-lab/ |
+| r01-02 halftone-poster | 深掘り | オレンジ・スミ・紺の3版リソ風。巨大縦書きと網点いちごが前後に絡み、落ちて溶けて刷り直し | prototypes/r01-02-halftone-poster/ |
+| r01-03 chrome-float | 深掘り | 黒地に液体クロームのクリームソーダ1つ、メロン緑ネオン。触ると凹んでぷるんと戻る | prototypes/r01-03-chrome-float/ |
+| r01-04 collage-orbit | 深掘り | 青×紫×黄の「紙の太陽系」。切り抜きシールのスイーツが月を回り、スクロールで軌道と流星 | prototypes/r01-04-collage-orbit/ |
+| r01-05 desktop-pantry | 冒険 | 古いOS風の「冷蔵庫管理OS」。ドット絵スイーツのウィンドウが勝手に開き、ドラッグ可、甘いエラー | prototypes/r01-05-desktop-pantry/ |
+| r01-06 jelly-gravity | 冒険 | パステルの箱にゼリー・マカロンが物理演算で降り積もる。傾き/タップで転がる、ぷるぷる変形 | prototypes/r01-06-jelly-gravity/ |
+
+見どころ: r01-02（ざらつき派）と r01-03（ギラギラ派）の点差で質感の好みを切り分ける。
