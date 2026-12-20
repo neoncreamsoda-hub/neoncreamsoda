@@ -28,6 +28,8 @@ NeonCreamSoda 名義の個人ホームページ。自己紹介ではなく「ス
 - `references/inbox/` … 未整理の参考画像（オーナーが入れる）
 - `references/images/` … 整理済み参考画像（`ref-0001_短い説明.jpg` 形式）
 - `references/sites.md` … 好きなサイトのURLと一言メモ
+- `references/sweets/NoX/` … オーナーが撮ったスイーツ写真の元データ（非公開・git対象外。位置情報が残るため）
+- `site/assets/own/sweets/` … 上の写真を縮小・メタデータ削除・切り抜きした試作用素材（一覧は `manifest.json`、説明は `README.md`）
 - `references/notes/` … 参考資料ごとの分析メモ（文字だけ）
 - `taste/profile.md` … 好みプロファイル（最重要。全員が最初に読む）
 - `feedback/scores.md` … 全試作の点数とコメントの記録

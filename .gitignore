@@ -3,6 +3,8 @@ references/images/*
 references/inbox/*
 !references/images/.gitkeep
 !references/inbox/.gitkeep
+# オーナーのスイーツ写真の元データ（位置情報などが残るため。公開用は加工して site/assets/own/ へ）
+references/sweets/
 
 node_modules/
 .DS_Store

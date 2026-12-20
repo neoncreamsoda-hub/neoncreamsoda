@@ -1,0 +1,587 @@
+{
+ "about": "オーナー自身が撮ったスイーツ写真。試作で自由に使ってよい（CLAUDE.md の own 素材）。パスは site/ からの相対。",
+ "angles": {
+  "side": "真横",
+  "diag": "斜め上",
+  "top": "真上",
+  "section": "断面",
+  "macro": "アップ",
+  "low": "低い位置",
+  "end": "断面の端",
+  "side-wide": "真横・引き",
+  "wrapped": "フィルム付き",
+  "diag2": "斜め上（別カット）",
+  "box": "箱全体",
+  "stripes": "柄アップ",
+  "swirl": "柄アップ"
+ },
+ "items": [
+  {
+   "id": "s01-choux-cream",
+   "name": "マロンクリームのシュー",
+   "tags": [
+    "シュー",
+    "マロン",
+    "粉糖"
+   ],
+   "note": "",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s01-choux-cream/diag.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s01-choux-cream/diag.cut.webp",
+     "cutoutSize": [
+      1032,
+      1218
+     ]
+    },
+    {
+     "angle": "side-wide",
+     "photo": "assets/own/sweets/s01-choux-cream/side-wide.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s01-choux-cream/side-wide.cut.webp",
+     "cutoutSize": [
+      1244,
+      851
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s01-choux-cream/side.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s01-choux-cream/side.cut.webp",
+     "cutoutSize": [
+      1035,
+      1249
+     ]
+    },
+    {
+     "angle": "top",
+     "photo": "assets/own/sweets/s01-choux-cream/top.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s01-choux-cream/top.cut.webp",
+     "cutoutSize": [
+      922,
+      851
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02-choco-banana-pie",
+   "name": "チョコバナナパイ",
+   "tags": [
+    "断面",
+    "層",
+    "チョコ",
+    "バナナ"
+   ],
+   "note": "section は層の断面がきれい。top/end の切り抜きはアルミカップや皿が少し残る",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s02-choco-banana-pie/diag.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s02-choco-banana-pie/diag.cut.webp",
+     "cutoutSize": [
+      1147,
+      880
+     ]
+    },
+    {
+     "angle": "end",
+     "photo": "assets/own/sweets/s02-choco-banana-pie/end.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s02-choco-banana-pie/end.cut.webp",
+     "cutoutSize": [
+      668,
+      915
+     ]
+    },
+    {
+     "angle": "section",
+     "photo": "assets/own/sweets/s02-choco-banana-pie/section.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s02-choco-banana-pie/section.cut.webp",
+     "cutoutSize": [
+      1402,
+      899
+     ]
+    },
+    {
+     "angle": "top",
+     "photo": "assets/own/sweets/s02-choco-banana-pie/top.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s02-choco-banana-pie/top.cut.webp",
+     "cutoutSize": [
+      1103,
+      923
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03-pumpkin-montblanc",
+   "name": "かぼちゃのモンブラン",
+   "tags": [
+    "モンブラン",
+    "絞り",
+    "カップ",
+    "オレンジ"
+   ],
+   "note": "切り抜き最良。元写真28枚あり（ぐるっと一周素材に向く）",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s03-pumpkin-montblanc/diag.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s03-pumpkin-montblanc/diag.cut.webp",
+     "cutoutSize": [
+      865,
+      1035
+     ]
+    },
+    {
+     "angle": "low",
+     "photo": "assets/own/sweets/s03-pumpkin-montblanc/low.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s03-pumpkin-montblanc/low.cut.webp",
+     "cutoutSize": [
+      1297,
+      1045
+     ]
+    },
+    {
+     "angle": "macro",
+     "photo": "assets/own/sweets/s03-pumpkin-montblanc/macro.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s03-pumpkin-montblanc/macro.cut.webp",
+     "cutoutSize": [
+      1474,
+      1044
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s03-pumpkin-montblanc/side.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s03-pumpkin-montblanc/side.cut.webp",
+     "cutoutSize": [
+      838,
+      1037
+     ]
+    },
+    {
+     "angle": "top",
+     "photo": "assets/own/sweets/s03-pumpkin-montblanc/top.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s03-pumpkin-montblanc/top.cut.webp",
+     "cutoutSize": [
+      984,
+      1075
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04-grape-cake",
+   "name": "巨峰のショートケーキ",
+   "tags": [
+    "ぶどう",
+    "クリーム",
+    "黒紫"
+   ],
+   "note": "wrapped はフィルム付き",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s04-grape-cake/diag.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s04-grape-cake/diag.cut.webp",
+     "cutoutSize": [
+      856,
+      1056
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s04-grape-cake/side.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s04-grape-cake/side.cut.webp",
+     "cutoutSize": [
+      994,
+      1027
+     ]
+    },
+    {
+     "angle": "wrapped",
+     "photo": "assets/own/sweets/s04-grape-cake/wrapped.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s04-grape-cake/wrapped.cut.webp",
+     "cutoutSize": [
+      829,
+      917
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05-strawberry-shortcake",
+   "name": "いちごのショートケーキ",
+   "tags": [
+    "断面",
+    "いちご",
+    "白",
+    "層"
+   ],
+   "note": "店名入りプレートが刺さっている。主役にしない",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s05-strawberry-shortcake/diag.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s05-strawberry-shortcake/diag.cut.webp",
+     "cutoutSize": [
+      1262,
+      1076
+     ]
+    },
+    {
+     "angle": "macro",
+     "photo": "assets/own/sweets/s05-strawberry-shortcake/macro.jpg",
+     "photoSize": [
+      1600,
+      1200
+     ],
+     "cutout": "assets/own/sweets/s05-strawberry-shortcake/macro.cut.webp",
+     "cutoutSize": [
+      1178,
+      816
+     ]
+    },
+    {
+     "angle": "section",
+     "photo": "assets/own/sweets/s05-strawberry-shortcake/section.jpg",
+     "photoSize": [
+      1200,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s05-strawberry-shortcake/section.cut.webp",
+     "cutoutSize": [
+      1187,
+      1152
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06-florentine-choux",
+   "name": "フロランタンのシュー",
+   "tags": [
+    "シュー",
+    "キャラメル",
+    "ナッツ"
+   ],
+   "note": "元写真はピントが甘め",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s06-florentine-choux/diag.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s06-florentine-choux/diag.cut.webp",
+     "cutoutSize": [
+      695,
+      898
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s06-florentine-choux/side.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s06-florentine-choux/side.cut.webp",
+     "cutoutSize": [
+      783,
+      822
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07-chocolate-drum",
+   "name": "チョコレートのドラム",
+   "tags": [
+    "チョコ",
+    "ツヤ",
+    "金",
+    "オレンジピール"
+   ],
+   "note": "店のロゴピックが写らないカットを選択",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s07-chocolate-drum/diag.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s07-chocolate-drum/diag.cut.webp",
+     "cutoutSize": [
+      834,
+      992
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s07-chocolate-drum/side.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s07-chocolate-drum/side.cut.webp",
+     "cutoutSize": [
+      838,
+      1016
+     ]
+    },
+    {
+     "angle": "top",
+     "photo": "assets/own/sweets/s07-chocolate-drum/top.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s07-chocolate-drum/top.cut.webp",
+     "cutoutSize": [
+      740,
+      801
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08-grape-tart",
+   "name": "シャインマスカットのタルト",
+   "tags": [
+    "タルト",
+    "ぶどう",
+    "緑",
+    "ツヤ"
+   ],
+   "note": "切り抜きにフォークの一部が残る",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s08-grape-tart/diag.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s08-grape-tart/diag.cut.webp",
+     "cutoutSize": [
+      902,
+      769
+     ]
+    },
+    {
+     "angle": "diag2",
+     "photo": "assets/own/sweets/s08-grape-tart/diag2.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s08-grape-tart/diag2.cut.webp",
+     "cutoutSize": [
+      902,
+      685
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09-millefeuille",
+   "name": "ミルフィーユ",
+   "tags": [
+    "層",
+    "パイ",
+    "ストライプ"
+   ],
+   "note": "",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s09-millefeuille/diag.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s09-millefeuille/diag.cut.webp",
+     "cutoutSize": [
+      832,
+      781
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s09-millefeuille/side.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s09-millefeuille/side.cut.webp",
+     "cutoutSize": [
+      1054,
+      866
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10-pistachio-macaron",
+   "name": "ピスタチオとフランボワーズのマカロン",
+   "tags": [
+    "マカロン",
+    "緑",
+    "赤"
+   ],
+   "note": "",
+   "shots": [
+    {
+     "angle": "diag",
+     "photo": "assets/own/sweets/s10-pistachio-macaron/diag.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s10-pistachio-macaron/diag.cut.webp",
+     "cutoutSize": [
+      766,
+      926
+     ]
+    },
+    {
+     "angle": "side",
+     "photo": "assets/own/sweets/s10-pistachio-macaron/side.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s10-pistachio-macaron/side.cut.webp",
+     "cutoutSize": [
+      781,
+      870
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11-bonbon-box",
+   "name": "ボンボンショコラの箱",
+   "tags": [
+    "チョコ",
+    "箱",
+    "グリッド",
+    "柄"
+   ],
+   "note": "絵柄はお店のデザイン。主役にせず、柄の一部・グリッドとして小さく使う",
+   "shots": [
+    {
+     "angle": "box",
+     "photo": "assets/own/sweets/s11-bonbon-box/box.jpg",
+     "photoSize": [
+      902,
+      1600
+     ],
+     "cutout": "assets/own/sweets/s11-bonbon-box/box.cut.webp",
+     "cutoutSize": [
+      861,
+      1060
+     ]
+    },
+    {
+     "angle": "stripes",
+     "photo": "assets/own/sweets/s11-bonbon-box/stripes.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s11-bonbon-box/stripes.cut.webp",
+     "cutoutSize": [
+      1125,
+      755
+     ]
+    },
+    {
+     "angle": "swirl",
+     "photo": "assets/own/sweets/s11-bonbon-box/swirl.jpg",
+     "photoSize": [
+      1600,
+      902
+     ],
+     "cutout": "assets/own/sweets/s11-bonbon-box/swirl.cut.webp",
+     "cutoutSize": [
+      911,
+      773
+     ]
+    }
+   ]
+  }
+ ]
+}
