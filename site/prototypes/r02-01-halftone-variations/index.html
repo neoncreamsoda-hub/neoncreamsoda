@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeonCreamSoda / 刷り見本帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=DotGothic16&family=Yellowtail&family=Yuji+Boku&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;900&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#EFE7D4;overflow-x:hidden}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:#141414}
+
+/* ---------- poster ---------- */
+#poster{position:relative;width:100%;height:100svh;overflow:hidden;background:#141414;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#shake{position:absolute;inset:0}
+.sheet{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.L{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.paper{position:absolute;inset:0}
+.paper svg.pf,.grain svg{position:absolute;inset:0;width:100%;height:100%}
+.stain{position:absolute;border-radius:50%;filter:blur(28px)}
+.stain.a{width:180px;height:150px;left:58%;top:6%}
+.stain.b{width:220px;height:190px;left:-12%;top:70%}
+canvas.sub{position:absolute;left:0;top:0}
+canvas.field{position:absolute;left:0}
+.it{position:absolute;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text}
+.it.solid{-webkit-background-clip:border-box;background-clip:border-box}
+.gw{position:absolute;inset:0}
+.kb{position:absolute;left:0;right:0}
+.kb span{position:absolute;top:0;white-space:nowrap}
+.fl{position:absolute;overflow:visible}
+.fl .in{position:absolute;left:0;top:0;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text}
+.fl .in.solid{-webkit-background-clip:border-box;background-clip:border-box}
+.bgt{position:absolute;inset:8px 6px;writing-mode:vertical-rl;overflow:hidden;font-family:'Zen Old Mincho',serif;font-size:9px;line-height:1.5;letter-spacing:.02em}
+.tombo{position:absolute;inset:0;width:100%;height:100%}
+.tl{position:absolute;left:16px;top:16px}
+.tl b{display:block;font-weight:900;font-size:13px;letter-spacing:.02em}
+.tl span{display:block;font-size:10px;margin-top:3px;letter-spacing:.2em}
+.tr{position:absolute;right:16px;top:18px;writing-mode:vertical-rl;font-size:10px;line-height:1.55;height:200px;letter-spacing:.08em}
+.tr b{font-weight:900}
+.barcode{position:absolute;right:68px;bottom:30px;width:52px;height:26px}
+.hanko{position:absolute;right:16px;bottom:30px;width:44px;height:44px;border-radius:9px;font-family:'Yuji Boku',serif;font-size:33px;line-height:1;display:grid;place-items:center}
+.cbar{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:2px;height:12px}
+.cbar i{display:block;width:12px;height:12px}
+.cbar label{font-family:'DotGothic16',monospace;font-size:8px;line-height:12px;margin:0 3px}
+.fuda{position:absolute;left:16px;bottom:30px;font-family:'DotGothic16',monospace;font-size:10px;line-height:1.4;white-space:pre}
+.fuda b{display:block;font-weight:400;font-size:20px;line-height:1.15;-webkit-text-stroke:.5px currentColor;letter-spacing:.02em}
+.pstat{position:absolute;left:16px;bottom:15px;font-family:'DotGothic16',monospace;font-size:10px;line-height:1;white-space:pre}
+.grain{position:absolute;inset:0;pointer-events:none}
+#roller{position:absolute;left:0;right:0;top:0;height:20px;display:none;z-index:5;background-image:radial-gradient(2.4px 2.4px at 50% 50%,#141414 0 85%,transparent 100%),radial-gradient(1.3px 1.3px at 50% 50%,#141414 0 75%,transparent 100%);background-size:6px 6px;background-position:0 0,3px 3px}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:6}
+
+/* ---------- 版下 ---------- */
+#hanshita{position:relative;overflow:hidden;background:var(--pp,#EFE7D4);color:var(--dk,#141414)}
+#hanshita .paper{position:absolute;inset:0}
+#hanshita .paper svg{position:absolute;inset:0;width:100%;height:100%}
+#hanshita h2{position:relative;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:64vw;line-height:.92;white-space:nowrap;margin-left:-6vw;color:var(--i1);text-shadow:5px 3px 0 var(--i2);padding-top:10px}
+.card{position:relative;width:340px;margin:30px auto 0;transform:translateY(90px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.card.in{transform:none;opacity:1}
+.card canvas{display:block;width:340px;height:420px;filter:url(#bleed);outline:.75px solid var(--dk)}
+.card p{font-family:'DotGothic16',monospace;font-size:11px;margin-top:6px;display:flex;justify-content:space-between}
+#hanshita h3{position:relative;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:44px;line-height:1;margin:64px 16px 0;color:var(--i1);text-shadow:3px 2px 0 var(--i2)}
+.mihon{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 14px;margin:22px 8px 0}
+.mihon figure{width:160px;cursor:pointer}
+.mihon canvas{display:block;width:160px;filter:url(#bleed);outline:.75px solid var(--dk)}
+.mihon figcaption{font-family:'DotGothic16',monospace;font-size:10px;margin-top:5px;white-space:nowrap}
+.colophon{position:relative;margin:56px 16px 0;font-size:10px;line-height:1.9}
+.colophon hr{border:0;border-top:1px solid var(--dk)}
+.colophon hr+hr{margin-top:2px}
+.colophon .rows{padding:8px 0;display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+.colophon .rows dt{font-weight:900}
+.bigname{position:relative;margin-top:40px;overflow:hidden;line-height:1}
+.bigname span{display:inline-block;font-family:'Dela Gothic One',sans-serif;white-space:nowrap;color:var(--i1);line-height:1;margin-left:-2px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="paperf" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="4" result="fib"/>
+      <feColorMatrix in="fib" type="matrix" values="0.8 0.8 0.8 0 -0.2  0.8 0.8 0.8 0 -0.2  0.8 0.8 0.8 0 -0.2  0 0 0 0 1" result="fibg"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.7" numOctaves="2" seed="9" result="str"/>
+      <feColorMatrix in="str" type="matrix" values="0.9 0.9 0.9 0 -0.35  0.9 0.9 0.9 0 -0.35  0.9 0.9 0.9 0 -0.35  0 0 0 0 1" result="strg"/>
+      <feBlend in="fibg" in2="strg" mode="multiply"/>
+    </filter>
+    <filter id="paperk" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="7" result="fib"/>
+      <feColorMatrix in="fib" type="matrix" values="0.8 0.8 0.8 0 -0.2  0.8 0.8 0.8 0 -0.2  0.8 0.8 0.8 0 -0.2  0 0 0 0 1" result="fibg"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.7" numOctaves="2" seed="9" result="str"/>
+      <feColorMatrix in="str" type="matrix" values="0.9 0.9 0.9 0 -0.35  0.9 0.9 0.9 0 -0.35  0.9 0.9 0.9 0 -0.35  0 0 0 0 1" result="strg"/>
+      <feBlend in="fibg" in2="strg" mode="multiply"/>
+    </filter>
+    <filter id="grainf" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="21"/>
+      <feColorMatrix type="matrix" values="1 1 1 0 -0.6  1 1 1 0 -0.6  1 1 1 0 -0.6  0 0 0 0 1"/>
+    </filter>
+    <filter id="bleed" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<section id="poster">
+  <div id="shake">
+    <div class="sheet" id="sheetA"></div>
+    <div class="sheet" id="sheetB"></div>
+  </div>
+  <div id="roller"></div>
+  <div id="flash"></div>
+</section>
+
+<section id="hanshita">
+  <div class="paper"><svg preserveAspectRatio="none" id="hsPaper"><rect width="100%" height="100%" filter="url(#paperf)"/></svg></div>
+  <h2>版下</h2>
+  <div class="card"><canvas data-i="0"></canvas><p><span class="lab"></span><span class="sp"></span></p></div>
+  <div class="card"><canvas data-i="1"></canvas><p><span class="lab"></span><span class="sp"></span></p></div>
+  <div class="card"><canvas data-i="2"></canvas><p><span class="lab"></span><span class="sp"></span></p></div>
+  <h3>刷り見本帳</h3>
+  <div class="mihon" id="mihon"></div>
+  <div class="colophon">
+    <hr><hr>
+    <dl class="rows">
+      <dt>発行</dt><dd>NeonCreamSoda</dd>
+      <dt>印刷</dt><dd>三版リソ 五通り</dd>
+      <dt>用紙</dt><dd>クリーム・灰白・生成り・クラフト・黒</dd>
+      <dt>保管品目</dt><dd>南瓜・黒鼓・巨峰・千層・粉</dd>
+    </dl>
+    <hr><hr>
+  </div>
+  <div class="bigname" id="bigname"><span>NeonCreamSoda</span></div>
+</section>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const poster=$('#poster'),shakeEl=$('#shake'),flashEl=$('#flash'),roller=$('#roller');
+const sheetEls=[$('#sheetA'),$('#sheetB')];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const D2R=Math.PI/180,TAU=Math.PI*2;
+const T15=Math.tan(15*D2R),C15=Math.cos(15*D2R),S15=Math.sin(15*D2R);
+const sgn=()=>Math.random()<.5?-1:1;
+const F={
+  dela:"'Dela Gothic One','Hiragino Kaku Gothic StdN','Yu Gothic',sans-serif",
+  boku:"'Yuji Boku','Hiragino Mincho ProN','Yu Mincho',serif",
+  anton:"Anton,Impact,'Arial Narrow',sans-serif",
+  antiq:"'Zen Antique','Hiragino Mincho ProN','Yu Mincho',serif",
+  oldm:"'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif",
+  yt:"Yellowtail,cursive",
+  kaku:"'Zen Kaku Gothic New',sans-serif",
+  dot:"DotGothic16,monospace"
+};
+const BASE='../../assets/own/sweets/';
+const P05TXT='粉糖は夜に降る。栗のクリームは冷たい皿の上でゆっくりと形をほどき、黒い紙の上に白いインクが一粒ずつ置かれていく。誰も見ていない時刻にだけ、シューの皮はすこし沈む。';
+
+// ======================================================================
+// PATTERNS
+// ======================================================================
+const PATTERNS=[
+{no:1,name:'橙墨紺刷',codes:['OR','K','NV'],paper:'#EFE7D4',pk:'light',
+ inks:[{c:'#FF6A13',ang:15,sp:7,blend:'multiply'},{c:'#141414',ang:45,sp:6,blend:'multiply'},{c:'#1E2B4A',ang:75,sp:8,blend:'multiply'}],
+ dark:1,hk:0,hanko:'瓜',sweet:'s03-pumpkin-montblanc/side.cut.webp',
+ rec:'かぼちゃ／絞り出しならびに溶解の記録',body:['南瓜の山は午後三時に棚から落ち、','紙の上でゆっくりと版をほどいた。'],
+ sep:(L,D,wm,S,hu,yN)=>[(0.35+0.65*sm(0,.5,wm))*sm(.05,.6,D+.2),sm(.6,.92,D),sm(.35,.85,D)*(0.3+0.7*sm(.3,.9,yN))],
+ melt:{type:'drip',sink:.42,spread:.8,n:[4,6],w:[8,18],ws:1,spd:1,ts0:0,puddle:1},
+ lay(W,H){
+   const R=W*0.77,Lz=W*0.667,lTop=-H*0.03,bandTop=H*0.62-28,floorY=bandTop-6;
+   return {floorY,bandTop,fTop:Math.min(bandTop,H*0.6)-2,floorAt:()=>floorY,
+     sub:{x:W*0.45,h:Math.min(300,H*0.36,W*0.78),rot:0},
+     items:[
+       {pl:2,k:'dots',txt:'南瓜',font:F.dela,fs:R,vert:1,cx:W-R*0.7+R/2,cy:H*0.13+R,ghost:0,sp:6,r:2.2,front:'polygon(0% 22%,44% 22%,44% 50%,0% 50%)'},
+       {pl:0,k:'dots',txt:'絞出',font:F.boku,fs:Lz,vert:1,cx:W*0.05+Lz/2,cy:lTop+Lz,rot:-4,ghost:2,sp:6,r:2.3,front:'polygon(0% 18%,42% 18%,42% 50%,0% 50%)'},
+       {pl:1,k:'solid',txt:'〇一',font:F.dela,fs:40,vert:1,cx:W*0.05+Lz/2,cy:lTop+2*Lz+52}
+     ]};
+ },
+ floor(g,pl,G,P,W,H){
+   if(pl===2){g.fillStyle=P.inks[2].c;g.fillRect(0,G.bandTop,W,56);}
+   if(pl===0){const y0=H*0.6;htField(g,[0,y0,W,H],(x,y)=>(y-y0)/(H-y0),7,15,P.inks[0].c,true,W,H);}
+ }
+},
+{no:2,name:'黒鼓蛍光刷',codes:['K','GY','FP'],paper:'#E4E1DA',pk:'light',
+ inks:[{c:'#111111',ang:45,sp:6,blend:'multiply'},{c:'#8B8781',ang:15,sp:7,blend:'multiply'},{c:'#FF2E93',ang:75,sp:8,blend:'multiply',neon:'drop-shadow(0 0 4px #FF2E93) drop-shadow(0 0 12px #FF2E93)'}],
+ dark:0,hk:2,hanko:'鼓',sweet:'s07-chocolate-drum/diag.cut.webp',
+ rec:'ちょこれいと／太鼓ならびに融解の記録',body:['黒い太鼓は誰にも叩かれないまま、','皮から順に紙へしみこんでいった。'],
+ sep:(L,D,wm,S,hu)=>[sm(.55,.95,D),sm(.15,.6,D),((hu>=15&&hu<=45)?1:0)*sm(.45,.6,S)*0.9],
+ melt:{type:'choco',sink:.3,spread:.5,n:[3,3],w:[14,26],ws:0,spd:.6,ts0:0,puddle:0,absorb:1},
+ lay(W,H){
+   const fs=Math.min(244,H*0.29),lh=fs*0.82,y1=H*0.07+lh/2,y2=y1+lh,y3=y2+lh,floorY=H*0.72;
+   return {floorY,fTop:floorY-2,floorAt:()=>floorY,
+     sub:{x:W*0.5,h:Math.min(300,H*0.36,W*0.78),rot:0},
+     items:[
+       {pl:0,k:'dots',txt:'CHOCO',font:F.anton,fs,lh:.82,ls:-0.02,x:-0.2*W,ax:0,cy:y1,ghost:1,sp:6,r:2.3},
+       {pl:1,k:'dots',txt:'LATE',font:F.anton,fs,lh:.82,ls:-0.02,x:W*0.18,ax:0,cy:y2,ghost:0,sp:6,r:2.4,front:'polygon(0% 0%,13% 0%,13% 100%,0% 100%)'},
+       {pl:0,k:'kband',txt:'DRUM',font:F.anton,fs,lh:.82,ls:-0.02,x:W*1.2,ax:1,cy:y3,sp:6,r:2.2},
+       {pl:1,k:'solid',txt:'黒鼓',font:F.kaku,fw:900,fs:28,vert:1,cx:W-30,cy:H*0.40},
+       {pl:2,k:'solid',txt:'02',font:F.anton,fs:48,lh:1,x:W-14,ax:1,cy:y3+lh/2-34}
+     ]};
+ },
+ floor(g,pl,G,P,W,H){
+   const y0=G.floorY;
+   if(pl===0)htField(g,[0,y0,W,H],(x,y)=>0.25+0.75*(y-y0)/(H-y0),6,45,P.inks[0].c,true,W,H);
+   if(pl===2){g.fillStyle=P.inks[2].c;g.fillRect(0,y0-1,W,2);}
+ }
+},
+{no:3,name:'葡萄墨刷',codes:['K','GR','SL'],paper:'#F1EDE4',pk:'light',
+ inks:[{c:'#161616',ang:45,sp:6,blend:'multiply'},{c:'#5A1F46',ang:15,sp:7,blend:'multiply'},{c:'#9A978F',ang:75,sp:9,blend:'multiply'}],
+ dark:0,hk:0,hanko:'峰',sweet:'s04-grape-cake/side.cut.webp',
+ rec:'きょほう／斜面にて滑落ならびに溶解の記録',body:['斜めの床に置かれた房は、','一粒ずつ傾きを覚えていった。'],
+ sep:(L,D,wm,S,hu)=>[sm(.6,.95,D),sm(.25,.75,D)*Math.max(((hu>=255||hu<=25)&&S>.12)?1:0,sm(.5,.8,D)),sm(.05,.45,D)],
+ melt:{type:'slope',sink:.38,spread:.6,n:[4,5],w:[8,16],ws:1,spd:1,ts0:0,puddle:2},
+ lay(W,H){
+   const fs=Math.min(360,W*0.92),yc=H*0.64;
+   const floorAt=x=>yc-(x-W/2)*T15-24/C15;
+   const fl=(cy)=>({pl:0,k:'flow',txt:'KYOHO / GRAPE / SHORTCAKE / ',font:F.dot,fs:11,cx:W/2,cy,rot:-15,wd:W*3,dur:40,dir:1,solid:1});
+   return {yc,floorY:floorAt(W/2),fTop:yc-(W/2)*T15-30,floorAt,
+     sub:{x:W*0.47,h:Math.min(270,H*0.33),rot:-15},
+     items:[
+       {pl:1,k:'dots',txt:'巨',font:F.antiq,fs,vert:1,cx:W*0.02,cy:H*0.08,rot:-15,ghost:2,sp:7,r:2.6},
+       {pl:0,k:'dots',txt:'峰',font:F.antiq,fs,vert:1,cx:W*0.95,cy:H*0.72,rot:-15,ghost:2,sp:6,r:2.3,front:'polygon(0% 8%,38% 8%,38% 80%,0% 80%)'},
+       fl(H*0.29),fl(H*0.52),fl(H*0.95),
+       {pl:2,k:'dots',txt:'参',font:F.antiq,fs:72,vert:1,cx:W-118,cy:56,sp:5,r:1.9}
+     ]};
+ },
+ floor(g,pl,G,P,W,H){
+   if(pl===2){g.save();g.translate(W/2,G.yc);g.rotate(-15*D2R);g.fillStyle=P.inks[2].c;g.fillRect(-W,-24,W*2,48);g.restore();}
+   if(pl===1){htField(g,[0,G.fTop,W,H],(x,y)=>{const d=(x-W/2)*S15+(y-G.yc)*C15-24;return d<=0?0:Math.min(1,0.08+d/300);},7,15,P.inks[1].c,false,W,H);}
+ }
+},
+{no:4,name:'千層朱刷',codes:['WH','VR','BR'],paper:'#C9AE84',pk:'kraft',
+ inks:[{c:'#F4EFE4',ang:0,sp:7,blend:'normal',op:.92},{c:'#E0441F',ang:30,sp:7,blend:'multiply'},{c:'#2A1A12',ang:60,sp:6,blend:'multiply'}],
+ dark:2,hk:0,hanko:'層',sweet:'s09-millefeuille/side.cut.webp',
+ rec:'みるふぃいゆ／千層の剥離ならびに溶解の記録',body:['千の層は数えられる前に、','一枚ずつ横へすべり出した。'],
+ sep:(L,D,wm)=>[sm(.45,.9,L),sm(0,.4,wm)*sm(.2,.6,D),sm(.55,.9,D)],
+ melt:{type:'layers',sink:.18,spread:.1,n:[3,3],w:[8,14],ws:1,spd:1,ts0:3,puddle:0},
+ lay(W,H){
+   const top0=H*0.18,top1=H*0.75,gap=4,bh=(top1-top0-8*gap)/9,fs=bh/0.42;
+   const items=[];
+   for(let k=0;k<9;k++){
+     const sh=((k*37)%121)-60;
+     items.push({pl:k%3,k:'flow',txt:k===4?'〇四':'千層',font:F.dela,fs,sy:.42,cx:W/2+sh,cy:top0+k*(bh+gap)+bh/2,wd:W*4,dur:30+((k*7)%21),dir:k%2===0?1:-1,sp:6,r:2.3,front:(k===5||k===7)?'all':null});
+   }
+   items.push({pl:2,k:'solid',txt:'MILLE-FEUILLE / 1000 LAYERS',font:F.dot,fs:12,lh:1,x:16,ax:0,cy:top1+14});
+   const floorY=top0+8*(bh+gap);
+   return {floorY,top1,fTop:top1+20,floorAt:()=>floorY,sub:{x:W*0.5,w:Math.min(300,W*0.78),rot:0},items};
+ },
+ floor(g,pl,G,P,W,H){
+   if(pl===0){const y0=G.top1+24;htField(g,[0,y0,W,H],(x,y)=>(y-y0)/(H-y0),7,0,P.inks[0].c,true,W,H);}
+ }
+},
+{no:5,name:'夜刷蛍光管',codes:['WH','SV','NR'],paper:'#17171A',pk:'black',
+ inks:[{c:'#ECE8DF',ang:45,sp:5,blend:'screen'},{c:'#7E8088',ang:15,sp:7,blend:'screen'},{c:'#FF4426',ang:75,sp:9,blend:'screen',thr:140,neon:'drop-shadow(0 0 3px #FF4426) drop-shadow(0 0 14px #FF4426)'}],
+ dark:0,hk:2,hanko:'五',sweet:'s01-choux-cream/diag.cut.webp',
+ rec:'しゅう／夜半の降粉ならびに溶解の記録',body:['夜半、粉は音もなく降りて、','栗の山をすこしずつ低くした。'],
+ sep:(L,D,wm)=>{const a=sm(.4,.85,L);return [a,sm(.15,.55,L)*(1-a),sm(.25,.55,wm)*0.6];},
+ melt:{type:'powder',sink:.5,spread:.3,n:[2,2],w:[3,6],ws:0,spd:.8,ts0:1,puddle:0},
+ lay(W,H){
+   const fk=H*0.75,floorY=H*0.72;
+   return {floorY,fTop:floorY-3,floorAt:()=>floorY,sub:{x:W*0.5,h:Math.min(300,H*0.36,W*0.78),rot:0},
+     items:[
+       {pl:1,k:'bgtext',txt:P05TXT},
+       {pl:0,k:'dots',txt:'粉',font:F.boku,fs:fk,vert:1,cx:W/2,cy:H*0.12+fk/2,ghost:1,sp:6,r:2.5,front:'polygon(25% 45%,44% 45%,44% 70%,25% 70%)'},
+       {pl:2,k:'stroke',txt:'NeonCreamSoda',font:F.yt,fs:48,lh:1.3,x:W/2,ax:.5,cy:H*0.2,rot:-6,sign:1}
+     ]};
+ },
+ floor(g,pl,G,P,W,H){
+   const y0=G.floorY;
+   if(pl===0){g.fillStyle=P.inks[0].c;g.fillRect(0,y0-1.5,W,3);}
+   if(pl===1)htField(g,[0,y0+3,W,H],(x,y)=>(y-y0)/(H-y0),7,15,P.inks[1].c,false,W,H);
+ }
+}
+];
+const NP=PATTERNS.length;
+
+// ======================================================================
+// basics
+// ======================================================================
+let W,H,dpr,mw,mh;
+const MS=0.5;
+const map=document.createElement('canvas');
+const mctx=map.getContext('2d',{willReadFrequently:true});
+function dims(){
+  W=poster.clientWidth;H=poster.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);
+  mw=Math.ceil(W*MS);mh=Math.ceil(H*MS);map.width=mw;map.height=mh;
+}
+const NX=10,NY=22;let ngrid=[];
+function makeNoise(){ngrid=[];for(let i=0;i<NX*NY;i++)ngrid.push(Math.random());}
+function noise(x,y){
+  const fx=clamp(x/W,0,0.999)*(NX-1),fy=clamp(y/H,0,0.999)*(NY-1);
+  const ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy;const s=v=>v*v*(3-2*v);
+  const a=ngrid[iy*NX+ix],b=ngrid[iy*NX+ix+1],c=ngrid[(iy+1)*NX+ix],d=ngrid[(iy+1)*NX+ix+1];
+  const u=s(tx),w=s(ty);return (a*(1-u)+b*u)*(1-w)+(c*(1-u)+d*u)*w;
+}
+const KAS=0.2;
+makeNoise();
+
+// halftone fill for floors (density function)
+function htField(g,box,dens,sp,ang,color,kas,W,H){
+  const a=ang*D2R,co=Math.cos(a),si=Math.sin(a);
+  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
+  for(const[x,y]of[[box[0],box[1]],[box[2],box[1]],[box[0],box[3]],[box[2],box[3]]]){const u=x*co+y*si,v=-x*si+y*co;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v);}
+  g.beginPath();
+  for(let i=Math.floor(u0/sp)-1;i<=Math.ceil(u1/sp)+1;i++)for(let j=Math.floor(v0/sp)-1;j<=Math.ceil(v1/sp)+1;j++){
+    const x=(i*co-j*si)*sp,y=(i*si+j*co)*sp;
+    if(x<box[0]-sp||x>box[2]+sp||y<box[1]||y>box[3]+sp)continue;
+    if(kas&&noise(x,y)<KAS)continue;
+    const d=clamp(dens(x,y),0,1);if(d<=0)continue;
+    const r=sp*0.8*Math.pow(d,0.75);if(r<0.35)continue;
+    g.moveTo(x+r,y);g.arc(x,y,r,0,TAU);
+  }
+  g.fillStyle=color;g.fill();
+}
+
+// ======================================================================
+// separation maps (owner photos -> 3 plate densities)
+// ======================================================================
+const seps=new Array(NP).fill(null);
+function finishSep(c,w,h,d){
+  const bottom=[];let ar=0,ag=0,ab=0,an=0;
+  for(let x=0;x<w;x++){
+    let found=null;
+    for(let y=h-1;y>=0;y--){const i=(y*w+x)*4;if(d[i+3]>128){found=[d[i],d[i+1],d[i+2]];break;}}
+    bottom.push(found);
+    if(found){ar+=found[0];ag+=found[1];ab+=found[2];an++;}
+  }
+  const avg=an?[ar/an|0,ag/an|0,ab/an|0]:[160,120,120];
+  for(let x=0;x<w;x++)if(!bottom[x])bottom[x]=avg;
+  return {cv:c,w,h,bottom,avg};
+}
+function buildSep(idx,img){
+  const P=PATTERNS[idx];
+  const s=360/Math.max(img.naturalWidth,img.naturalHeight);
+  const w=Math.max(8,Math.round(img.naturalWidth*s)),h=Math.max(8,Math.round(img.naturalHeight*s));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(img,0,0,w,h);
+  const id=g.getImageData(0,0,w,h);const d=id.data;
+  for(let y=0;y<h;y++){const yN=y/(h-1);for(let x=0;x<w;x++){
+    const i=(y*w+x)*4,r=d[i],gg=d[i+1],b=d[i+2],a=d[i+3]/255;
+    const L=(0.299*r+0.587*gg+0.114*b)/255,D=1-L,wm=(r-b)/255;
+    const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),S=mx?(mx-mn)/mx:0;
+    let hu=0;if(mx!==mn){if(mx===r)hu=60*(((gg-b)/(mx-mn))%6);else if(mx===gg)hu=60*((b-r)/(mx-mn)+2);else hu=60*((r-gg)/(mx-mn)+4);}if(hu<0)hu+=360;
+    const v=P.sep(L,D,wm,S,hu,yN);
+    d[i]=clamp(v[0],0,1)*255;d[i+1]=clamp(v[1],0,1)*255;d[i+2]=clamp(v[2],0,1)*255;d[i+3]=sm(.3,.9,a)*255;
+  }}
+  g.putImageData(id,0,0);
+  return finishSep(c,w,h,d);
+}
+// fallback: r01-02 hand-drawn strawberry density map
+function hwAt(u){return 0.47*Math.pow(Math.max(0,Math.sin(Math.PI*u)),0.55)*(1-0.55*u);}
+function buildBerrySep(){
+  const w=260,h=300,c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.globalCompositeOperation='lighter';
+  const bh=250,N=26,seed=1.3;
+  ctx.save();ctx.translate(w/2,h-6);
+  const pt=(u,side)=>{let hw=hwAt(u)*bh;let y=(-0.92+0.92*u)*bh;if(u<0.08)y+=(0.08-u)/0.08*0.035*bh;return [side*hw,y];};
+  ctx.beginPath();for(let k=0;k<=N;k++){const p=pt(k/N,1);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}for(let k=N;k>=0;k--){const p=pt(k/N,-1);ctx.lineTo(p[0],p[1]);}ctx.closePath();
+  ctx.save();ctx.clip();
+  let g=ctx.createRadialGradient(-0.17*bh,-0.66*bh,0,-0.17*bh,-0.66*bh,0.8*bh);
+  g.addColorStop(0,'rgb(25,0,0)');g.addColorStop(0.18,'rgb(105,0,0)');g.addColorStop(0.55,'rgb(220,0,0)');g.addColorStop(1,'rgb(255,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(-bh,-1.2*bh,2*bh,1.5*bh);
+  g=ctx.createRadialGradient(-0.17*bh,-0.66*bh,0,-0.17*bh,-0.66*bh,0.78*bh);
+  g.addColorStop(0,'rgb(0,0,0)');g.addColorStop(0.6,'rgb(0,30,0)');g.addColorStop(1,'rgb(0,175,0)');
+  ctx.fillStyle=g;ctx.fillRect(-bh,-1.2*bh,2*bh,1.5*bh);
+  g=ctx.createLinearGradient(0,-0.5*bh,0,0);g.addColorStop(0,'rgb(0,0,0)');g.addColorStop(1,'rgb(0,0,190)');
+  ctx.fillStyle=g;ctx.fillRect(-bh,-0.5*bh,2*bh,0.8*bh);
+  ctx.restore();
+  ctx.fillStyle='rgb(0,190,0)';
+  for(let i=0;i<40;i++){const u=rnd(0.12,0.9),s=rnd(-0.85,0.85);const p=pt(u,1);ctx.beginPath();ctx.ellipse(p[0]*s,p[1],0.011*bh,0.02*bh,s*0.4,0,TAU);ctx.fill();}
+  const ty=-0.92*bh+0.02*bh;
+  ctx.save();ctx.translate(0,ty);ctx.scale(1,0.5);ctx.beginPath();
+  for(let k=0;k<14;k++){const a=k/14*TAU+seed,r=(k%2?0.06:0.21)*bh;const x=Math.cos(a)*r,y=Math.sin(a)*r;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();ctx.fillStyle='rgb(0,255,120)';ctx.fill();ctx.restore();
+  ctx.fillStyle='rgb(0,255,90)';ctx.fillRect(-0.012*bh,ty-0.09*bh,0.024*bh,0.09*bh);
+  ctx.restore();
+  return finishSep(c,w,h,ctx.getImageData(0,0,w,h).data);
+}
+let berryFallback=null;
+function fallbackSep(){if(!berryFallback)berryFallback=buildBerrySep();return berryFallback;}
+
+// ======================================================================
+// subject (melting sweet) drawn into the density map
+// ======================================================================
+function subDims(G,sep){const k=G.sub.w?G.sub.w/sep.w:G.sub.h/sep.h;return [sep.w*k,sep.h*k];}
+function makeDrips(P,dh){
+  const M=P.melt,n=M.n[0]+(Math.random()*(M.n[1]-M.n[0]+1)|0),a=[];
+  for(let i=0;i<n;i++)a.push({u:rnd(0.22,0.78),w:rnd(M.w[0],M.w[1])*(M.ws?dh/260:1),ts:rnd(M.ts0,M.ts0+2.6),v:rnd(10,45)*M.spd,acc:rnd(4,22)*M.spd,ph:rnd(0,6),len:0});
+  return a;
+}
+function restState(idx,G){
+  return {idx,G,x:G.sub.x,yb:G.floorAt(G.sub.x),rot:(G.sub.rot||0)*D2R,sx:1,sy:1,m:0,vis:true,drips:[],slices:[0,0,0,0,0,0],seed:0,lm:0};
+}
+function drawSubject(ctx,st,T){
+  const P=PATTERNS[st.idx],sep=seps[st.idx]||fallbackSep(),M=P.melt,G=st.G;
+  const [dw,dh]=subDims(G,sep),m=st.m;
+  // puddle
+  if(M.puddle&&m>0){
+    const c=sep.avg;ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.beginPath();
+    if(M.puddle===1)ctx.ellipse(st.x,st.yb+3,dw*0.62*m+4,dh*(0.03+0.05*m),0,0,TAU);
+    else ctx.ellipse(st.x+dw*0.15*m,G.floorAt(st.x+dw*0.15*m)+4,dw*0.95*m+4,dh*(0.02+0.03*m),-15*D2R,0,TAU);
+    ctx.fill();
+  }
+  ctx.save();
+  ctx.translate(st.x,st.yb);ctx.rotate(st.rot);ctx.scale(st.sx,st.sy);
+  const hh=dh*(1-M.sink*m),N=24;
+  for(let i=0;i<N;i++){
+    const v=(i+.5)/N,sy0=i/N*sep.h,sh=sep.h/N;
+    const w=dw*(1+m*M.spread*v*v);
+    let ox=Math.sin(v*9+T*1.7+st.seed)*m*5;
+    if(M.type==='layers'){const k=Math.min(5,Math.floor(i/N*6));ox+=st.slices[k]*40*(1-k/6)*st.lm;}
+    ctx.drawImage(sep.cv,0,sy0,sep.w,sh,-w/2+ox,-hh+i/N*hh,w,hh/N+0.6);
+  }
+  ctx.restore();
+  // drips: chain of dots, coloured with the bottom row of the separation map
+  for(const d of st.drips){
+    if(!(d.len>1))continue;
+    const ox=st.x+(d.u-.5)*dw*(1+.5*m*M.spread);
+    const y0=(M.type==='slope'?G.floorAt(ox):st.yb)-0.05*dh;
+    let y1=y0+d.len;let bulb=true;
+    if(M.absorb&&y1>G.floorY+26){y1=G.floorY+26;bulb=false;}
+    const col=sep.bottom[clamp(Math.floor(d.u*sep.w),0,sep.w-1)];
+    ctx.fillStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+    ctx.beginPath();const w=d.w;
+    for(let y=y0;y<y1;y+=w*0.35){const r=w/2*(0.72+0.28*Math.sin(y*0.05+d.ph));ctx.moveTo(ox+r,y);ctx.arc(ox,y,r,0,TAU);}
+    if(bulb){ctx.moveTo(ox+w*0.62,y1);ctx.arc(ox,y1,w*0.62,0,TAU);}
+    ctx.fill();
+  }
+}
+function subBB(st){
+  const sep=seps[st.idx]||fallbackSep(),[dw,dh]=subDims(st.G,sep),M=PATTERNS[st.idx].melt;
+  const R=Math.max(dw,dh)*(0.75+st.m*0.6)+60;
+  let y1=st.yb+40+dw*0.35;
+  for(const d of st.drips)if(d.len>0)y1=Math.max(y1,st.yb+dw*0.35+d.len+d.w);
+  const b=[Math.max(0,st.x-R),Math.max(0,st.yb-Math.max(dw,dh)*1.2-30),Math.min(W,st.x+R),Math.min(H,y1)];
+  if(b[2]<=b[0]||b[3]<=b[1])return null;
+  return b;
+}
+
+// ======================================================================
+// halftone engine
+// ======================================================================
+let frameSeed=0;
+function ht(ctx,scale,data,ch,ink,kas,spMul,scatter,bb){
+  ctx.setTransform(scale,0,0,scale,0,0);
+  const sp=ink.sp*spMul,a=ink.ang*D2R,co=Math.cos(a),si=Math.sin(a);
+  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
+  for(const[x,y]of[[bb[0],bb[1]],[bb[2],bb[1]],[bb[0],bb[3]],[bb[2],bb[3]]]){const u=x*co+y*si,v=-x*si+y*co;if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v;}
+  const thr=ink.thr!=null?ink.thr:8,inv=1/(255-thr),jit=scatter*sp*1.5;
+  ctx.beginPath();
+  const i0=Math.floor(u0/sp),i1=Math.ceil(u1/sp),j0=Math.floor(v0/sp),j1=Math.ceil(v1/sp);
+  for(let gi=i0;gi<=i1;gi++)for(let gj=j0;gj<=j1;gj++){
+    let x=(gi*co-gj*si)*sp,y=(gi*si+gj*co)*sp;
+    if(x<bb[0]||x>bb[2]||y<bb[1]||y>bb[3])continue;
+    const mx=(x*MS)|0,my=(y*MS)|0;
+    if(mx<0||my<0||mx>=mw||my>=mh)continue;
+    const v=data[(my*mw+mx)*4+ch];
+    if(v<=thr)continue;
+    if(kas&&noise(x,y)<KAS)continue;
+    const r=sp*0.74*Math.sqrt((v-thr)*inv);
+    if(r<0.4)continue;
+    if(jit>0){
+      const hh=Math.sin(gi*12.9898+gj*78.233+frameSeed)*43758.5453;const f1=hh-Math.floor(hh);
+      const h2=Math.sin(gi*39.3468+gj*11.135+frameSeed)*24634.6345;const f2=h2-Math.floor(h2);
+      x+=(f1-0.5)*2*jit;y+=(f2-0.5)*2*jit;
+    }
+    ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,TAU);
+  }
+  ctx.fillStyle=ink.c;ctx.fill();
+}
+function densityOf(st,T){
+  mctx.setTransform(1,0,0,1,0,0);mctx.globalCompositeOperation='source-over';
+  mctx.fillStyle='#000';mctx.fillRect(0,0,mw,mh);
+  mctx.setTransform(MS,0,0,MS,0,0);
+  drawSubject(mctx,st,T);
+  mctx.setTransform(1,0,0,1,0,0);
+  return mctx.getImageData(0,0,mw,mh).data;
+}
+function mk(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+function renderLanded(idx,G,scale){
+  const P=PATTERNS[idx],st=restState(idx,G),bb=subBB(st);
+  const data=densityOf(st,0);
+  return [0,1,2].map(i=>{const c=mk(W*scale,H*scale);if(bb)ht(c.getContext('2d'),scale,data,i,P.inks[i],i===0,1,0,bb);return c;});
+}
+
+// ======================================================================
+// CSS dots
+// ======================================================================
+function dotsCss(c,sp,r,sy){
+  sy=sy||1;const r2=r*0.52,th=sp/sy;
+  return `background-image:radial-gradient(${r}px ${r/sy}px at 50% 50%,${c} 0 84%,transparent 100%),radial-gradient(${r2}px ${r2/sy}px at 50% 50%,${c} 0 72%,transparent 100%);background-size:${sp}px ${th}px;background-position:0 0,${sp/2}px ${th/2}px;`;
+}
+function ghostCss(c){return `background-image:radial-gradient(1.5px 1.5px at 50% 50%,${c} 0 80%,transparent 100%);background-size:7px 7px;`;}
+function boxCss(it){
+  const f=`font-family:${it.font};font-size:${it.fs}px;${it.fw?'font-weight:'+it.fw+';':''}`;
+  if(it.vert)return f+`left:${it.cx}px;top:${it.cy}px;writing-mode:vertical-rl;line-height:1;transform:translate(-50%,-50%) rotate(${it.rot||0}deg);`;
+  const lh=(it.lh||1)*it.fs;
+  return f+`left:${it.x}px;top:${it.cy}px;line-height:${lh}px;height:${lh}px;letter-spacing:${it.ls||0}em;transform:translate(${-(it.ax!=null?it.ax:.5)*100}%,-50%) rotate(${it.rot||0}deg);`;
+}
+
+// ======================================================================
+// sheet building (DOM)
+// ======================================================================
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function flowHtml(it,color,knock){
+  const guess=it.fs*[...it.txt].length*(/[^\x00-\x7f]/.test(it.txt)?1:0.42);
+  const count=Math.ceil(it.wd/guess)+4;
+  const solid=it.solid||knock;
+  const st=solid?`color:${color};`:dotsCss(color,it.sp,it.r,it.sy);
+  return `<div class="fl" style="left:${it.cx-it.wd/2}px;top:${it.cy-it.fs/2}px;width:${it.wd}px;height:${it.fs}px;transform:rotate(${it.rot||0}deg);"><div class="in${solid?' solid':' dr'}" data-sp="${it.sp||6}" data-count="${count}" data-dur="${it.dur}" data-dir="${it.dir}" data-sy="${it.sy||1}" style="font-family:${it.font};font-size:${it.fs}px;line-height:${it.fs}px;${st}${it.sy?'transform-origin:50% 50%;':''}">${esc(it.txt.repeat(count))}</div></div>`;
+}
+function itemHtml(it,P,front){
+  const ink=P.inks[it.pl],c=ink.c;
+  if(it.k==='dots'){
+    const clip=front?`clip-path:${it.front};-webkit-clip-path:${it.front};`:'';
+    if(front==='knock')return `<div class="it" style="${boxCss(it)}color:${P.paper};background:none;-webkit-background-clip:border-box;background-clip:border-box;${clip}">${esc(it.txt)}</div>`;
+    return `<div class="it dr" data-sp="${it.sp}" style="${boxCss(it)}${dotsCss(c,it.sp,it.r)}${clip}">${esc(it.txt)}</div>`;
+  }
+  if(it.k==='flow'){
+    if(front==='knock')return flowHtml(it,P.paper,true);
+    return flowHtml(it,c,false);
+  }
+  if(it.k==='solid')return `<div class="it solid" style="${boxCss(it)}color:${c}">${esc(it.txt)}</div>`;
+  if(it.k==='stroke')return `<div class="it solid sign" style="${boxCss(it)}color:transparent;-webkit-text-stroke:1.5px ${c};">${esc(it.txt)}</div>`;
+  if(it.k==='kband'){
+    const lh=it.lh*it.fs;
+    return `<div class="kb dr" data-sp="${it.sp}" style="top:${it.cy-lh/2}px;height:${lh}px;${dotsCss(c,it.sp,it.r)}"><span style="left:${it.x}px;transform:translateX(-100%);font-family:${it.font};font-size:${it.fs}px;line-height:${lh}px;letter-spacing:${it.ls||0}em;color:${P.paper}">${esc(it.txt)}</span></div>`;
+  }
+  if(it.k==='bgtext')return `<div class="bgt" style="color:${c}">${esc(it.txt.repeat(40))}</div>`;
+  return '';
+}
+function layerOpen(P,pl,normal){
+  const ink=P.inks[pl];
+  const bm=normal?'normal':ink.blend;
+  const op=(!normal&&ink.op)?`opacity:${ink.op};`:'';
+  return `<div class="L" data-p="${pl}" style="mix-blend-mode:${bm};${op}">`;
+}
+function tomboSvg(P){
+  const m=10,l=18;let h='';
+  const L=(x1,y1,x2,y2)=>h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  L(0,m,m+l*0.2,m);L(m,0,m,m+l*0.2);L(W,m,W-m-l*0.2,m);L(W-m,0,W-m,m+l*0.2);
+  L(0,H-m,m+l*0.2,H-m);L(m,H,m,H-m-l*0.2);L(W,H-m,W-m-l*0.2,H-m);L(W-m,H,W-m,H-m-l*0.2);
+  const cr=(x,y)=>{L(x-9,y,x+9,y);L(x,y-9,x,y+9);h+=`<circle cx="${x}" cy="${y}" r="4.5" fill="none"/>`;};
+  cr(W/2,12);cr(W/2,H-30);cr(8,H/2);cr(W-8,H/2);
+  return `<svg class="tombo" viewBox="0 0 ${W} ${H}" style="mix-blend-mode:${P.inks[P.dark].blend==='normal'?'multiply':P.inks[P.dark].blend}"><g stroke="${P.inks[P.dark].c}" stroke-width="0.75" fill="none">${h}</g></svg>`;
+}
+function barcodeSvg(c){
+  let x=0,h='';
+  while(x<52){const w=[0.6,1,1.4,2.2][Math.random()*4|0];h+=`<rect x="${x}" y="0" width="${w}" height="26"/>`;x+=w+[0.8,1.2,2][Math.random()*3|0];}
+  return `<svg class="barcode" viewBox="0 0 52 26" preserveAspectRatio="none"><g fill="${c}">${h}</g></svg>`;
+}
+function cbarHtml(P){
+  const c=P.inks.map(k=>k.c),bm=P.inks[1].blend==='screen'?'screen':'multiply';
+  const ov=(a,b)=>`<i style="background:${a} linear-gradient(${b},${b});background-blend-mode:${bm}"></i>`;
+  let h=`<i style="background:${c[0]}"></i><i style="background:${c[1]}"></i><i style="background:${c[2]}"></i>`+ov(c[0],c[1])+ov(c[0],c[2])+ov(c[1],c[2]);
+  h+=`<label style="color:${P.inks[P.dark].c}">${P.codes[0]}</label>`;
+  [0.7,1.2,1.6,2.0].forEach(r=>h+=`<i style="background:radial-gradient(${r}px ${r}px at 50% 50%,${c[0]} 0 85%,transparent 100%) 0 0/4px 4px"></i>`);
+  h+=`<i style="background:${c[0]}"></i>`;
+  return `<div class="cbar">${h}</div>`;
+}
+const pad2=n=>String(n).padStart(2,'0');
+function fudaBox(P){
+  let sq='';for(let i=1;i<=NP;i++)sq+=i===P.no?'■':'□';
+  return `<div class="fuda"><b class="pn">PATTERN ${pad2(P.no)}</b>${P.name} / ${P.codes.join('・')}\n${pad2(P.no)} / ${pad2(NP)}  ${sq}\n<span class="cnt"></span></div>`;
+}
+
+function buildSheet(el,idx){
+  const P=PATTERNS[idx],G=P.lay(W,H);
+  let h='';
+  // z0 paper
+  const pf=P.pk==='kraft'?'paperk':'paperf';
+  const pfStyle=P.pk==='black'?'mix-blend-mode:screen;opacity:.12;filter:invert(1)':P.pk==='kraft'?'mix-blend-mode:multiply;opacity:.5':'mix-blend-mode:multiply;opacity:.35';
+  const shadow=P.pk==='black'?'inset 0 0 70px rgba(236,232,223,.16),inset 0 0 18px rgba(236,232,223,.1)':'inset 0 0 70px rgba(20,20,20,.2),inset 0 0 18px rgba(20,20,20,.12)';
+  const stainC=P.pk==='black'?'#ECE8DF':'#141414',stainO=P.pk==='black'?.04:.08;
+  h+=`<div class="paper" style="background:${P.paper};box-shadow:${shadow}"><svg class="pf" preserveAspectRatio="none" style="${pfStyle}"><rect width="100%" height="100%" filter="url(#${pf})"/></svg><div class="stain a" style="background:${stainC};opacity:${stainO}"></div><div class="stain b" style="background:${stainC};opacity:${stainO}"></div>${tomboSvg(P)}</div>`;
+  // z1 floors
+  for(let pl=0;pl<3;pl++)h+=layerOpen(P,pl)+`<canvas class="field" data-fp="${pl}"></canvas></div>`;
+  // z2 back type (+ghosts)
+  for(const it of G.items){
+    if(it.ghost!=null)h+=layerOpen(P,it.ghost)+`<div class="gw ghost"><div class="it" style="${boxCss(it)}${ghostCss(P.inks[it.ghost].c)}">${esc(it.txt)}</div></div></div>`;
+    h+=layerOpen(P,it.pl)+itemHtml(it,P,null)+`</div>`;
+  }
+  // z3 subject plates
+  for(let pl=0;pl<3;pl++)h+=layerOpen(P,pl)+`<canvas class="sub" data-sp="${pl}"></canvas></div>`;
+  // z4 front type
+  for(const it of G.items){
+    if(!it.front)continue;
+    if(it.k==='flow'){
+      h+=layerOpen(P,it.pl,true)+itemHtml(it,P,'knock')+`</div>`;
+      h+=layerOpen(P,it.pl)+itemHtml(it,P,null)+`</div>`;
+    }else{
+      h+=layerOpen(P,it.pl,true)+itemHtml(it,P,'knock')+`</div>`;
+      h+=layerOpen(P,it.pl)+itemHtml(it,P,'front')+`</div>`;
+    }
+  }
+  // z5 corners
+  const dk=P.inks[P.dark].c;
+  h+=layerOpen(P,P.dark)+`<div style="position:absolute;inset:0;color:${dk}">`+
+    `<div class="tl"><b>NeonCreamSoda</b><span>甘味保管所 刷り見本帳</span></div>`+
+    `<div class="tr"><b>${P.rec}</b><br>${P.body[0]}<br>${P.body[1]}</div>`+
+    barcodeSvg(dk)+cbarHtml(P)+fudaBox(P)+`</div></div>`;
+  const hc=P.inks[P.hk].c;
+  h+=layerOpen(P,P.hk)+`<div class="hanko" style="background:${hc};color:${P.paper}">${P.hanko}</div></div>`;
+  h+=`<div class="pstat" style="color:${dk};mix-blend-mode:${P.pk==='black'?'screen':'multiply'}"></div>`;
+  // z7 grain
+  h+=`<div class="grain" style="mix-blend-mode:${P.pk==='black'?'screen':'multiply'};opacity:${P.pk==='black'?.22:.28}"><svg preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grainf)"/></svg></div>`;
+  el.innerHTML=h;
+  el.style.background=P.paper;
+
+  const S={el,idx,P,G,layers:[[],[],[]],ghosts:[...el.querySelectorAll('.ghost')],drifts:[],flows:[],cv:[],cx:[],shadow:null,rev:[false,false,false],pk:[null,null,null],clipState:['','',''],
+    pn:el.querySelector('.pn'),cnt:el.querySelector('.cnt'),pstat:el.querySelector('.pstat'),sign:el.querySelector('.sign'),glow:[],glowOn:null};
+  el.querySelectorAll('[data-p]').forEach(L=>{const p=+L.dataset.p;S.layers[p].push(L);if(p===2&&P.inks[2].neon)S.glow.push(L);});
+  el.querySelectorAll('.dr').forEach(d=>S.drifts.push({el:d,sp:+d.dataset.sp,th:(+d.dataset.sp)/(+(d.dataset.sy||1)),ph:Math.random()<.5?1:-1}));
+  el.querySelectorAll('.fl .in').forEach(n=>S.flows.push({el:n,count:+n.dataset.count,dur:+n.dataset.dur,dir:+n.dataset.dir,sy:+n.dataset.sy,period:0}));
+  el.querySelectorAll('canvas.sub').forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+'px';c.style.height=H+'px';S.cv[+c.dataset.sp]=c;S.cx[+c.dataset.sp]=c.getContext('2d');});
+  el.querySelectorAll('canvas.field').forEach(c=>{
+    const pl=+c.dataset.fp,top=Math.max(0,Math.floor(G.fTop)),hh=H-top;
+    c.width=Math.round(W*dpr);c.height=Math.max(1,Math.round(hh*dpr));c.style.width=W+'px';c.style.height=hh+'px';c.style.top=top+'px';
+    const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,-top*dpr);P.floor(g,pl,G,P,W,H);
+  });
+  // plates start unprinted
+  for(let i=0;i<3;i++){for(const L of S.layers[i])L.style.clipPath='inset(0 0 100% 0)';S.clipState[i]='hid';}
+  return S;
+}
+
+// ======================================================================
+// canvas versions of the plates (版下 cards / 刷り見本帳)
+// ======================================================================
+const tmpCache={};
+function tmpCanvas(w,h){const k=w+'x'+h;if(!tmpCache[k])tmpCache[k]=mk(w,h);const c=tmpCache[k];const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);return c;}
+function dotPat(sp,r,color,scale){
+  const s=Math.max(2,Math.round(sp*scale)),p=mk(s,s),g=p.getContext('2d');
+  g.fillStyle=color;g.beginPath();g.arc(s/2,s/2,r*scale,0,TAU);g.fill();
+  g.beginPath();g.arc(0,0,r*0.52*scale,0,TAU);g.arc(s,0,r*0.52*scale,0,TAU);g.arc(0,s,r*0.52*scale,0,TAU);g.arc(s,s,r*0.52*scale,0,TAU);g.fill();
+  return p;
+}
+function setFont(g,it){g.font=`${it.fw||400} ${it.fs}px ${it.font}`;try{g.letterSpacing=(it.ls||0)*it.fs+'px';}catch(e){}}
+function shapeText(g,it){
+  g.save();setFont(g,it);g.textAlign='center';g.textBaseline='middle';
+  if(it.vert){
+    const ch=[...it.txt],n=ch.length;g.translate(it.cx,it.cy);g.rotate((it.rot||0)*D2R);
+    ch.forEach((c,k)=>g.fillText(c,0,(k+0.5-n/2)*it.fs));
+  }else if(it.k==='flow'){
+    g.translate(it.cx,it.cy);g.rotate((it.rot||0)*D2R);g.scale(1,it.sy||1);g.textAlign='left';
+    const unit=it.txt,u=g.measureText(unit).width||10;let s='';const n=Math.ceil(it.wd/u)+2;for(let i=0;i<n;i++)s+=unit;
+    g.fillText(s,-it.wd/2,0);
+  }else{
+    const w=g.measureText(it.txt).width,ax=it.ax!=null?it.ax:.5;
+    g.translate(it.x+(0.5-ax)*w,it.cy);g.rotate((it.rot||0)*D2R);
+    if(it.k==='stroke')g.strokeText(it.txt,0,0);else g.fillText(it.txt,0,0);
+  }
+  g.restore();
+}
+function paintItem(g,it,P,scale){
+  const c=P.inks[it.pl].c,cw=g.canvas.width,chh=g.canvas.height;
+  const dotted=(drawShape,sp,r)=>{
+    const t=tmpCanvas(cw,chh),tg=t.getContext('2d');tg.setTransform(scale,0,0,scale,0,0);tg.fillStyle='#000';drawShape(tg);
+    tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-in';tg.fillStyle=tg.createPattern(dotPat(sp,r,c,scale),'repeat');tg.fillRect(0,0,cw,chh);
+    g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(t,0,0);g.restore();
+  };
+  if(it.k==='dots')dotted(tg=>shapeText(tg,it),it.sp,it.r);
+  else if(it.k==='flow'){if(it.solid){g.fillStyle=c;shapeText(g,it);}else dotted(tg=>shapeText(tg,it),it.sp,it.r);}
+  else if(it.k==='solid'){g.fillStyle=c;shapeText(g,it);}
+  else if(it.k==='stroke'){g.strokeStyle=c;g.lineWidth=1.5;shapeText(g,it);}
+  else if(it.k==='kband'){
+    const lh=it.lh*it.fs;
+    dotted(tg=>{tg.fillRect(0,it.cy-lh/2,W,lh);tg.globalCompositeOperation='destination-out';shapeText(tg,it);tg.globalCompositeOperation='source-over';},it.sp,it.r);
+  }else if(it.k==='bgtext'){
+    g.save();g.fillStyle=c;g.font=`9px ${F.oldm}`;g.textAlign='center';g.textBaseline='top';
+    const ch=[...it.txt];let k=0;
+    for(let x=W-6-6.75;x>0;x-=13.5)for(let y=8;y<H-16;y+=9.2){g.fillText(ch[k%ch.length],x,y);k++;}
+    g.restore();
+  }
+}
+function paintCorners(g,P){
+  const c=P.inks[P.dark].c;g.save();g.strokeStyle=c;g.fillStyle=c;g.lineWidth=0.75;
+  const m=10;[[0,m,14,m],[m,0,m,14],[W,m,W-14,m],[W-m,0,W-m,14],[0,H-m,14,H-m],[m,H,m,H-14],[W,H-m,W-14,H-m],[W-m,H,W-m,H-14]].forEach(a=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(a[2],a[3]);g.stroke();});
+  g.textBaseline='top';g.font=`900 13px ${F.kaku}`;g.fillText('NeonCreamSoda',16,16);
+  g.font=`10px ${F.kaku}`;g.fillText('甘味保管所 刷り見本帳',16,34);
+  g.font=`20px ${F.dot}`;g.fillText('PATTERN '+pad2(P.no),16,H-92);
+  g.font=`10px ${F.dot}`;g.fillText(P.name+' / '+P.codes.join('・'),16,H-68);
+  let x=W-120;while(x<W-68){const w=[0.6,1,1.4,2.2][Math.random()*4|0];g.fillRect(x,H-56,w,26);x+=w+1.2;}
+  g.font=`10px ${F.kaku}`;const rec=[...P.rec];rec.forEach((ch,k)=>g.fillText(ch,W-26,18+k*11));
+  g.restore();
+}
+function paintHanko(g,P){
+  g.save();g.fillStyle=P.inks[P.hk].c;g.beginPath();
+  if(g.roundRect)g.roundRect(W-60,H-74,44,44,9);else g.rect(W-60,H-74,44,44);g.fill();
+  g.globalCompositeOperation='destination-out';g.font=`33px ${F.boku}`;g.textAlign='center';g.textBaseline='middle';g.fillText(P.hanko,W-38,H-51);
+  g.restore();
+}
+function paintPlate(idx,G,pl,scale){
+  const P=PATTERNS[idx],c=mk(W*scale,H*scale),g=c.getContext('2d');
+  g.setTransform(scale,0,0,scale,0,0);P.floor(g,pl,G,P,W,H);
+  for(const it of G.items)if(it.pl===pl){g.setTransform(scale,0,0,scale,0,0);paintItem(g,it,P,scale);}
+  g.setTransform(scale,0,0,scale,0,0);
+  if(pl===P.dark)paintCorners(g,P);
+  if(pl===P.hk)paintHanko(g,P);
+  return c;
+}
+
+// ======================================================================
+// state
+// ======================================================================
+let act=null,old=null,dir=1,phase0=0,ready=false,pending=-1;
+let counter=100+(Math.random()*900|0),prevLabel='PATTERN 00';
+let sub=null,particles=[],landed=false,printed=false,cvOp=1;
+let flashT=-1e9,flashColor='#EFE7D4';
+const kick=[{x:0,y:0},{x:0,y:0},{x:0,y:0}];
+let gk=0,shakeT=-1e9,dragAmp=0,tilt=0,peel=0;
+let nextGlitch=performance.now()+rnd(4000,7000),glitchUntil=0,glitch=[{x:0,y:0},{x:0,y:0},{x:0,y:0}];
+const phases=[0,1,2].map(()=>[rnd(0,6),rnd(0,6),rnd(0,6),rnd(0,6)]);
+let nextSign=performance.now()+rnd(5000,9000),signUntil=0;
+function doKick(a,text){kick.forEach(k=>{k.x=sgn()*rnd(a*0.7,a);k.y=sgn()*rnd(a*0.4,a*0.8);});if(text)gk=a;shakeT=performance.now();}
+
+function resetSub(){
+  const P=act.P,G=act.G,sep=seps[act.idx]||fallbackSep(),[,dh]=subDims(G,sep);
+  sub={idx:act.idx,G,x:G.sub.x,yb:-1e4,rot:0,sx:1,sy:1,m:0,vis:false,drips:makeDrips(P,dh),slices:[0,1,2,3,4,5].map(()=>sgn()),seed:rnd(0,9),lm:0};
+  particles=[];landed=false;cvOp=1;makeNoise();
+  act.cv.forEach(c=>c.style.opacity='1');
+}
+function startPattern(idx,d){
+  const el=act?(act.el===sheetEls[0]?sheetEls[1]:sheetEls[0]):sheetEls[0];
+  if(act){prevLabel='PATTERN '+pad2(act.P.no);if(old){old.el.innerHTML='';old.el.style.transform='translateY(-300%)';}old=act;old.el.style.zIndex=1;}
+  act=buildSheet(el,idx);dir=d;
+  el.style.zIndex=2;
+  el.style.transform=old?`translateY(${d*105}%)`:'';
+  phase0=performance.now()-(old?0:500);
+  printed=false;
+  if(ready&&seps[idx])act.shadow=renderLanded(idx,act.G,1);
+  act.pn.textContent=prevLabel;act.cnt.textContent='PRINT No.'+String(counter).padStart(7,'0');
+  resetSub();applyHanshita();
+}
+function restartSame(){phase0=performance.now()-2200;resetSub();}
+
+// ======================================================================
+// 版下 + 刷り見本帳
+// ======================================================================
+const hs=$('#hanshita'),hsPaper=$('#hsPaper');
+const cards=[...document.querySelectorAll('.card canvas')],cctx=cards.map(c=>c.getContext('2d'));
+const cardLab=[...document.querySelectorAll('.card .lab')],cardSp=[...document.querySelectorAll('.card .sp')];
+let stat=null,statIdx=-1,statDirty=true,hanVisible=false;
+function sizeCards(){cards.forEach(c=>{c.width=Math.round(340*dpr);c.height=Math.round(420*dpr);});}
+function applyHanshita(){
+  const P=act.P,i1=P.inks[0].c,i2=P.inks[1].c;
+  hs.style.setProperty('--pp',P.paper);hs.style.setProperty('--i1',i1);hs.style.setProperty('--i2',i2);hs.style.setProperty('--dk',P.inks[P.dark].c);
+  document.documentElement.style.background=P.paper;document.body.style.background=P.paper;
+  hsPaper.style.mixBlendMode=P.pk==='black'?'screen':'multiply';hsPaper.style.opacity=P.pk==='black'?'.12':(P.pk==='kraft'?'.5':'.35');hsPaper.style.filter=P.pk==='black'?'invert(1)':'';
+  P.inks.forEach((k,i)=>{cardLab[i].textContent=`PLATE ${i+1} / ${P.codes[i]} ${k.ang}°`;cardSp[i].textContent=k.sp+'px';});
+  statDirty=true;
+}
+function drawCards(){
+  if(statDirty||statIdx!==act.idx){stat=[0,1,2].map(i=>paintPlate(act.idx,act.G,i,dpr));statIdx=act.idx;statDirty=false;}
+  const sw=W,sh=W*420/340,sy=clamp(act.G.floorY-sh*0.62,0,Math.max(0,H-sh));
+  cards.forEach((c,i)=>{
+    const g=cctx[i];g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+    g.drawImage(stat[i],0,sy*dpr,sw*dpr,sh*dpr,0,0,c.width,c.height);
+    if(act.cv[i])g.drawImage(act.cv[i],0,sy*dpr,sw*dpr,sh*dpr,0,0,c.width,c.height);
+  });
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:0.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+new IntersectionObserver(es=>es.forEach(e=>hanVisible=e.isIntersecting)).observe(hs);
+
+const mihon=$('#mihon'),thumbs=[];
+function buildMihonDom(){
+  mihon.innerHTML='';
+  PATTERNS.forEach((P,i)=>{
+    const f=document.createElement('figure');
+    const c=mk(320,320*H/W);c.style.height=(160*H/W)+'px';c.style.background=P.paper;
+    const cap=document.createElement('figcaption');cap.textContent=`PATTERN ${pad2(P.no)} ${P.name}`;
+    f.appendChild(c);f.appendChild(cap);mihon.appendChild(f);thumbs[i]=c;
+    f.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});pending=i;});
+  });
+}
+function renderThumb(i){
+  const P=PATTERNS[i],G=P.lay(W,H),scale=320/W,out=thumbs[i],o=out.getContext('2d');
+  const land=renderLanded(i,G,scale);
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;
+  o.fillStyle=P.paper;o.fillRect(0,0,out.width,out.height);
+  for(let pl=0;pl<3;pl++){
+    const pc=paintPlate(i,G,pl,scale),g=pc.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(land[pl],0,0);
+    const b=P.inks[pl].blend;o.globalCompositeOperation=b==='normal'?'source-over':b;o.globalAlpha=P.inks[pl].op||1;
+    o.drawImage(pc,0,0,pc.width,pc.height,0,0,out.width,out.height);
+  }
+  o.globalCompositeOperation='source-over';o.globalAlpha=1;
+}
+function renderThumbs(){let i=0;const step=()=>{if(i>=NP)return;try{renderThumb(i);}catch(e){}i++;setTimeout(step,40);};step();}
+function fitBig(){
+  const box=$('#bigname'),sp=box.firstElementChild;sp.style.fontSize='100px';
+  const w=sp.scrollWidth||1,fs=100*W/w;sp.style.fontSize=fs+'px';box.style.height=(fs*0.5)+'px';
+}
+
+// ======================================================================
+// input
+// ======================================================================
+let down=null,lastMove=null,oriAsked=false;
+poster.addEventListener('pointerdown',e=>{
+  down={x:e.clientX,y:e.clientY,t:performance.now()};lastMove={x:e.clientX,t:performance.now()};
+  if(!oriAsked&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){oriAsked=true;DeviceOrientationEvent.requestPermission().catch(()=>{});}
+});
+poster.addEventListener('pointermove',e=>{
+  if(!down)return;const now=performance.now(),dt=Math.max(1,now-lastMove.t);
+  dragAmp=Math.min(18.5,Math.max(dragAmp,Math.abs(e.clientX-lastMove.x)/dt*9));lastMove={x:e.clientX,t:now};
+});
+const endP=e=>{
+  if(!down)return;
+  const dx=e.clientX-down.x,dy=e.clientY-down.y,dt=performance.now()-down.t;down=null;
+  if(e.type!=='pointerup')return;
+  const t=(performance.now()-phase0)/1000;if(t<2.2)return;
+  if(Math.hypot(dx,dy)<10&&dt<400){startPattern((act.idx+1)%NP,1);return;}
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){if(dx<0)startPattern((act.idx+1)%NP,1);else startPattern((act.idx+NP-1)%NP,-1);}
+};
+poster.addEventListener('pointerup',endP);poster.addEventListener('pointercancel',endP);
+window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt=clamp(e.gamma/30,-1,1)*6;});
+
+// ======================================================================
+// loop
+// ======================================================================
+const SLOTCH='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let lastT=performance.now(),lastDots=0,lastDrift=0,driftK=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  let t=(now-phase0)/1000;
+  if(t>=2.2&&!ready){phase0=now-2200;t=2.2;}
+  const T=now/1000,P=act.P,G=act.G;
+
+  // --- paper feed (0-0.5s)
+  if(old){
+    if(t<0.5){
+      const p=clamp(t/0.5,0,1);
+      old.el.style.transform=`translateY(${-dir*105*p*p}%) rotate(${dir*1.5*p}deg)`;
+      let y=dir*H*1.05*Math.pow(1-p,3);if(p>0.72)y-=dir*3*Math.sin((p-0.72)/0.28*Math.PI);
+      act.el.style.transform=`translate3d(0,${y.toFixed(2)}px,0)`;
+      roller.style.display='block';roller.style.transform=`translateY(${(dir>0?y-20:y+H).toFixed(1)}px)`;
+    }else{
+      old.el.innerHTML='';old.el.style.transform='translateY(-300%)';old=null;act.el.style.transform='';roller.style.display='none';
+    }
+  }
+
+  // --- plates printed one by one (0.5-1.7s)
+  for(let i=0;i<3;i++){
+    const ts=0.5+0.4*i,p=clamp((t-ts)/0.3,0,1);
+    const st=p<=0?'hid':p>=1?'':`inset(0 0 ${((1-p)*100).toFixed(1)}% 0)`;
+    if(st!==act.clipState[i]){const v=st==='hid'?'inset(0 0 100% 0)':st;for(const L of act.layers[i])L.style.clipPath=v;act.clipState[i]=st;}
+    if(t>=ts&&!act.rev[i]){act.rev[i]=true;act.pk[i]={x:sgn()*rnd(11,16),y:sgn()*rnd(8,16),t:now};}
+  }
+  if(t>=0.5&&t<1.7){
+    const k=Math.min(2,Math.floor((t-0.5)/0.4));
+    const s=`PLATE ${k+1}/3 ${'■'.repeat(k+1)}${'□'.repeat(2-k)} ${P.codes[k]}`;
+    if(act.pstat.textContent!==s)act.pstat.textContent=s;
+  }else if(act.pstat.textContent)act.pstat.textContent='';
+  // --- 刷り上がり (1.7-2.2s)
+  if(t>=1.7&&!printed){printed=true;counter++;act.cnt.textContent='PRINT No.'+String(counter).padStart(7,'0');flashT=now;flashColor=P.paper;}
+  {
+    const target='PATTERN '+pad2(P.no);let s;
+    if(t<1.7)s=prevLabel;
+    else if(t<2.2){
+      const f=Math.floor(now/50);s='';
+      for(let i=0;i<target.length;i++){const done=t>1.7+0.5*(i+1)/target.length;s+=(done||target[i]===' ')?target[i]:SLOTCH[(f*7+i*13+((Math.random()*36)|0))%36];}
+    }else s=target;
+    if(act.pn.textContent!==s)act.pn.textContent=s;
+  }
+
+  // --- subject timeline
+  let spMul=1,scatter=0;
+  const sep=seps[act.idx]||fallbackSep(),[sdw,sdh]=subDims(G,sep);
+  if(t<2.2||!ready){sub.vis=false;}
+  else{
+    sub.vis=true;const ts=t-2.2,rot0=(G.sub.rot||0)*D2R;
+    if(ts<0.8){
+      const p=ts/0.8;sub.x=G.sub.x;const rest=G.floorAt(sub.x);
+      sub.yb=-10+(rest+10)*p*p;sub.rot=rot0+Math.sin(p*Math.PI*3)*20*D2R;sub.sx=sub.sy=1;sub.m=0;spMul=1.6;
+    }else{
+      if(!landed){landed=true;doKick(12,true);}
+      let m=clamp((t-3.4)/7.6,0,1);m=m*m*(3-2*m)*0.4+m*0.6;sub.m=m;
+      sub.x=P.melt.type==='slope'?G.sub.x-m*30*C15:G.sub.x;
+      sub.yb=G.floorAt(sub.x);sub.rot=rot0;
+      const e=(ts-0.8)/0.4;if(e<1){const k=(1-e)*Math.cos(e*Math.PI*2.6);sub.sy=1-0.22*k;sub.sx=1+0.18*k;}else{sub.sx=sub.sy=1;}
+      sub.lm=sm(0,0.6,m);
+      spMul=1+m;
+      const mt=t-3.4,maxL=H+40;
+      for(const d of sub.drips){const tt=mt-d.ts;d.len=tt>0?Math.min(maxL,d.v*tt+d.acc*tt*tt):0;}
+      scatter=m>0.65?(m-0.65)/0.35:0;
+      if(t>=11){scatter+=(t-11)*1.5;cvOp=clamp(1-(t-11),0,1);}
+    }
+  }
+
+  // --- neon
+  if(P.inks[2].neon){
+    let on;
+    if(P.no===2){
+      if(t<5)on=false;else if(t<5.6){const q=t-5;on=(q<0.08)||(q>0.18&&q<0.24)||(q>0.36&&q<0.46)||(q>0.54);}else on=true;
+    }else on=true;
+    if(on!==act.glowOn){act.glowOn=on;for(const L of act.glow)L.style.filter=on?P.inks[2].neon:'';}
+    if(act.sign){
+      if(now>=nextSign){signUntil=now+300;nextSign=now+rnd(5000,9000);}
+      act.sign.style.opacity=now<signUntil?(Math.floor(now/45)%2?'0.15':'0.7'):'1';
+    }
+  }
+
+  // --- plate offsets
+  const decay=Math.exp(-dt/0.13);
+  kick.forEach(k=>{k.x*=decay;k.y*=decay;});gk*=Math.exp(-dt/0.18);
+  dragAmp*=Math.exp(-dt/(down?2.5:0.9));
+  if(now>=nextGlitch){glitchUntil=now+120;glitch=[0,1,2].map(()=>({x:sgn()*rnd(8,14),y:sgn()*rnd(3,10)}));nextGlitch=now+rnd(4000,7000);}
+  const gOn=now<glitchUntil;
+  peel=clamp(window.scrollY/Math.max(1,H),0,1);
+  for(let i=0;i<3;i++){
+    const A=1.5+dragAmp,ph=phases[i];
+    let x=A*0.5*(Math.sin(T*0.9+ph[0])+Math.sin(T*1.7+ph[1]));
+    let y=A*0.35*(Math.sin(T*0.7+ph[2])+Math.sin(T*1.3+ph[3]));
+    x+=kick[i].x;y+=kick[i].y;
+    if(gOn){x+=glitch[i].x;y+=glitch[i].y;}
+    const pk=act.pk[i];if(pk&&now-pk.t<150){x+=pk.x;y+=pk.y;}
+    if(i===0){x+=tilt;y-=peel*H*0.6;}
+    if(i===2){x-=tilt;y+=peel*H*0.6;}
+    const tr=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+    for(const L of act.layers[i])L.style.transform=tr;
+  }
+  const gx=3+gk*Math.sin(T*40),gy=-2+gk*0.6*Math.cos(T*33);
+  act.ghosts.forEach((g,i)=>g.style.transform=`translate3d(${(i%2?-gx:gx).toFixed(2)}px,${(i%2?-gy:gy).toFixed(2)}px,0)`);
+  const se=(now-shakeT)/250;
+  shakeEl.style.transform=se<1?`translate3d(${(2*Math.sin(se*Math.PI*6)*(1-se)).toFixed(2)}px,0,0)`:'';
+  const fe=(now-flashT)/150;
+  if(fe>=0&&fe<1){flashEl.style.background=flashColor;flashEl.style.opacity=(fe<0.5?fe*2*0.5:(1-fe)*2*0.5).toFixed(3);}else flashEl.style.opacity='0';
+
+  // --- flows (P03 英字帯, P04 層)
+  for(const f of act.flows){
+    if(!f.period){const sw=f.el.scrollWidth;if(sw>0)f.period=sw/f.count;}
+    if(!f.period)continue;
+    const off=((T/f.dur)%1)*f.period,x=f.dir>0?-f.period+off:-off;
+    f.el.style.transform=`translateX(${x.toFixed(2)}px)`+(f.sy!==1?` scaleY(${f.sy})`:'');
+  }
+  // --- drift of text dots
+  if(now-lastDrift>660){
+    lastDrift=now;driftK=(driftK+1)%24;const k=driftK<12?driftK:24-driftK;
+    for(const d of act.drifts){const dx=d.ph*k*d.sp/12,dy=k*d.th/24;d.el.style.backgroundPosition=`${dx}px ${dy}px,${dx+d.sp/2}px ${dy+d.th/2}px`;}
+  }
+
+  // --- halftone (~30fps)
+  if(now-lastDots>=32){
+    lastDots=now;frameSeed=Math.floor(T*4)%97;
+    let data=null,bb=null;
+    if(sub.vis){bb=subBB(sub);if(bb)data=densityOf(sub,T);}
+    const showShadow=act.shadow&&t<3.0;
+    for(let i=0;i<3;i++){
+      const ctx=act.cx[i];ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,act.cv[i].width,act.cv[i].height);
+      if(showShadow){ctx.globalAlpha=0.25;ctx.drawImage(act.shadow[i],0,0,act.cv[i].width,act.cv[i].height);ctx.globalAlpha=1;}
+      if(data)ht(ctx,dpr,data,i,P.inks[i],i===0,spMul,scatter,bb);
+    }
+    // P05: powder sugar peels off the white plate
+    if(P.melt.type==='powder'){
+      if(data&&t>3.4&&t<11){
+        let got=0;
+        for(let k=0;k<160&&got<30;k++){
+          const x=rnd(bb[0],bb[2]),y=rnd(bb[1],bb[3]),mx=(x*MS)|0,my=(y*MS)|0;
+          if(mx<0||my<0||mx>=mw||my>=mh)continue;
+          if(data[(my*mw+mx)*4]>150){particles.push({x,y,vy:rnd(6,22),r:rnd(0.8,2.3),ph:rnd(0,6),sw:rnd(6,16)});got++;}
+        }
+        if(particles.length>1600)particles.splice(0,particles.length-1600);
+      }
+      const ctx=act.cx[0];ctx.setTransform(dpr,0,0,dpr,0,0);ctx.beginPath();
+      const pdt=Math.min(0.06,(now-(frame.lp||now))/1000);frame.lp=now;
+      for(const q of particles){q.vy=Math.min(48,q.vy+16*pdt);q.y+=q.vy*pdt;q.x+=Math.sin(T*1.8+q.ph)*q.sw*pdt;ctx.moveTo(q.x+q.r,q.y);ctx.arc(q.x,q.y,q.r,0,TAU);}
+      ctx.fillStyle=P.inks[0].c;ctx.fill();
+      particles=particles.filter(q=>q.y<H+6);
+    }
+    const op=cvOp.toFixed(3);for(const c of act.cv)if(c.style.opacity!==op)c.style.opacity=op;
+    if(hanVisible)drawCards();
+  }
+
+  // --- end of a pattern
+  if(t>=12){
+    const inSecond=window.scrollY>H*0.5;
+    if(inSecond)restartSame();else startPattern((act.idx+1)%NP,1);
+  }else if(pending>=0&&t>=2.2&&window.scrollY<H*0.5){
+    const p=pending;pending=-1;if(p!==act.idx)startPattern(p,p>act.idx?1:-1);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ======================================================================
+// boot
+// ======================================================================
+dims();sizeCards();buildMihonDom();fitBig();
+startPattern(0,1);
+requestAnimationFrame(frame);
+
+// load all 5 photos, build separation maps
+const loads=PATTERNS.map((P,i)=>new Promise(res=>{
+  const img=new Image();let done=false;
+  const fin=ok=>{if(done)return;done=true;
+    try{seps[i]=ok?buildSep(i,img):fallbackSep();}catch(e){seps[i]=fallbackSep();}
+    res();};
+  img.onload=()=>fin(true);img.onerror=()=>fin(false);
+  setTimeout(()=>fin(false),9000);
+  img.src=BASE+P.sweet;
+}));
+// make sure canvas text has the web fonts (all patterns, not only the visible sheet)
+function loadFonts(){
+  if(!document.fonts||!document.fonts.load)return Promise.resolve();
+  const jobs=[];
+  PATTERNS.forEach(P=>{const G=P.lay(W,H);G.items.forEach(it=>{if(it.font)jobs.push(document.fonts.load(`${it.fw||400} 40px ${it.font}`,it.txt).catch(()=>{}));});
+    jobs.push(document.fonts.load(`33px ${F.boku}`,P.hanko).catch(()=>{}));jobs.push(document.fonts.load(`10px ${F.kaku}`,P.rec+P.name).catch(()=>{}));jobs.push(document.fonts.load(`10px ${F.dot}`,P.name+'PATTERN0123456789').catch(()=>{}));});
+  jobs.push(document.fonts.load(`9px ${F.oldm}`,P05TXT).catch(()=>{}));
+  jobs.push(document.fonts.load(`900 13px ${F.kaku}`,'NeonCreamSoda').catch(()=>{}));
+  return Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,6000))]);
+}
+const fontsP=loadFonts();
+Promise.all(loads).then(()=>{
+  ready=true;
+  if(act&&!act.shadow&&seps[act.idx])act.shadow=renderLanded(act.idx,act.G,1);
+  if(act)resetSub();
+  fontsP.then(()=>{statDirty=true;fitBig();if(act)act.flows.forEach(f=>f.period=0);renderThumbs();});
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{statDirty=true;fitBig();if(act)act.flows.forEach(f=>f.period=0);});
+
+let rt=0;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=W;dims();if(Math.abs(w-W)>2){sizeCards();fitBig();const i=act.idx;if(old){old.el.innerHTML='';old=null;}act.el.innerHTML='';act=null;startPattern(i,1);renderThumbs();}},250);});
+
+window.__ncs={get idx(){return act.idx},get t(){return (performance.now()-phase0)/1000},get ready(){return ready},next:()=>startPattern((act.idx+1)%NP,1)};
+})();
+</script>
+</body>
+</html>

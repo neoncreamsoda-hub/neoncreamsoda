@@ -3,6 +3,95 @@
   "repo": "neoncreamsoda-hub/neoncreamsoda",
   "items": [
     {
+      "id": "r02-05",
+      "title": "color-return",
+      "concept": "暗室に眠るスイーツの保管庫。ときどき写真の中のお菓子だけが、現像液から色を取り戻す",
+      "round": 2,
+      "path": "prototypes/r02-05-color-return/",
+      "thumb": "prototypes/r02-05-color-return/thumb.jpg",
+      "tags": [
+        "monochrome",
+        "film",
+        "darkroom",
+        "partial-color",
+        "neon",
+        "scroll",
+        "own-photo"
+      ]
+    },
+    {
+      "id": "r02-04",
+      "title": "creamsoda-glow",
+      "concept": "閉店後の喫茶店、ネオン看板の下で一杯だけ光っているクリームソーダ",
+      "round": 2,
+      "path": "prototypes/r02-04-creamsoda-glow/",
+      "thumb": "prototypes/r02-04-creamsoda-glow/thumb.jpg",
+      "tags": [
+        "neon",
+        "3d",
+        "glossy",
+        "cream-soda",
+        "scroll",
+        "kissaten",
+        "color-cycle"
+      ]
+    },
+    {
+      "id": "r02-03",
+      "title": "night-desktop",
+      "concept": "深夜2時の保管庫マシン。見えない誰かがネオンのカーソルで、網点・標本・星図のウィンドウを勝手に開いて散らかしていく夜のレトロOS",
+      "round": 2,
+      "path": "prototypes/r02-03-night-desktop/",
+      "thumb": "prototypes/r02-03-night-desktop/thumb.jpg",
+      "tags": [
+        "retro-os",
+        "night",
+        "pixel",
+        "halftone",
+        "dither",
+        "neon-accent",
+        "own-photo",
+        "auto-operator"
+      ]
+    },
+    {
+      "id": "r02-02",
+      "title": "cosmos-specimen",
+      "concept": "コピー機で刷ったお菓子の惑星が黒い夜空を公転し、照準と番号で天体標本として記録される。光るのはネオン紅の一本だけ",
+      "round": 2,
+      "path": "prototypes/r02-02-cosmos-specimen/",
+      "thumb": "prototypes/r02-02-cosmos-specimen/thumb.jpg",
+      "tags": [
+        "monochrome",
+        "collage",
+        "orbit",
+        "specimen",
+        "halftone",
+        "photo",
+        "neon-accent",
+        "scroll"
+      ]
+    },
+    {
+      "id": "r02-01",
+      "title": "halftone-variations",
+      "concept": "刷り見本帳：一台のリソ印刷機が紙・3版・スイーツ・文字組を替えて、同じ型のポスターを5通りに刷り替え続ける",
+      "round": 2,
+      "path": "prototypes/r02-01-halftone-variations/",
+      "thumb": "prototypes/r02-01-halftone-variations/thumb.jpg",
+      "tags": [
+        "halftone",
+        "risograph",
+        "poster",
+        "canvas",
+        "no-3d",
+        "paper",
+        "owner-photo",
+        "patterns",
+        "neon"
+      ]
+    },
+    {
       "id": "r01-06",
       "title": "jelly-gravity",
       "concept": "スマホそのものがお菓子の缶。傾けて・つついて・投げるとゼリーとマカロンがぷるんぷるんに押し合う",

@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NeonCreamSoda — creamsoda-glow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Yellowtail&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --core:#3DFF8C; --bot:#00602E; --fz:#B8FFD6;
+    --red:#FF2B3D; --redCore:#FFE3E6; --redOut:rgba(196,0,30,.35);
+    --cream:#FFE6B8; --creamOut:rgba(255,184,97,.2);
+  }
+  html,body{margin:0;padding:0;background:#040306;}
+  body{min-height:400svh;overflow-x:hidden;color:#6B6470;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;}
+  #flow{position:absolute;left:0;top:0;width:100%;height:400svh;overflow:hidden;z-index:3;pointer-events:none;}
+
+  /* ---------- ネオン管 ---------- */
+  .tRed{color:var(--red);text-shadow:0 0 2px var(--redCore),0 0 6px var(--red),0 0 18px var(--red),0 0 42px var(--redOut);}
+  .tCreamS{color:transparent;-webkit-text-stroke:1.6px var(--cream);
+    text-shadow:0 0 2px #FFFFFF,0 0 6px var(--cream),0 0 18px var(--cream),0 0 42px var(--creamOut);}
+  .tCream{color:var(--cream);text-shadow:0 0 2px #FFFFFF,0 0 6px var(--cream),0 0 18px var(--cream),0 0 42px var(--creamOut);}
+  .tSodaS{color:transparent;-webkit-text-stroke:1.6px var(--tc,var(--core));
+    text-shadow:0 0 2px var(--tf,var(--fz)),0 0 6px var(--tc,var(--core)),0 0 18px var(--tc,var(--core)),0 0 42px var(--tb,var(--bot));}
+  .off,.off *{color:#1e0507 !important;-webkit-text-stroke-color:#22160b !important;text-shadow:none !important;}
+  .tCreamS.off,.tCreamS .off{color:transparent !important;}
+
+  /* ---------- 看板 ---------- */
+  #sign{position:fixed;left:0;top:0;width:100%;height:150px;z-index:5;pointer-events:none;text-align:center;
+    animation:breathe 4s ease-in-out infinite;}
+  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.85}}
+  #sign.black .row,#sign.black #open{opacity:0 !important;}
+  .wire{position:absolute;top:0;width:1px;height:126px;background:#1A1C24;}
+  .row{position:absolute;left:50%;white-space:nowrap;line-height:1;animation:ignite .55s linear both;}
+  #r1{top:16px;transform:translateX(-50%);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px;}
+  #r1 .ln{display:inline-block;width:40px;height:1.5px;background:var(--cream);box-shadow:0 0 2px #fff,0 0 6px var(--cream),0 0 18px var(--cream),0 0 42px var(--creamOut);}
+  #r2{top:40px;transform:translateX(-50%) rotate(-4deg);font-family:'Yellowtail',cursive;font-size:64px;animation-delay:.3s;}
+  #r2 span{display:inline-block;}
+  #r3{top:118px;transform:translateX(-50%);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;letter-spacing:.4em;padding-left:.4em;animation-delay:.6s;}
+  #open{position:absolute;right:22px;top:20px;font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:.1em;animation:openBlink 3s steps(1,end) infinite;}
+  @keyframes openBlink{0%{opacity:1}93.3%{opacity:0}100%{opacity:0}}
+  @keyframes ignite{0%{opacity:0}12%{opacity:1}20%{opacity:.08}30%{opacity:1}42%{opacity:.25}52%{opacity:.9}62%{opacity:.15}74%,100%{opacity:1}}
+
+  /* ---------- 味札 ---------- */
+  #taste{position:fixed;left:12px;top:300px;height:320px;z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .15s;}
+  #taste.out{opacity:0;}
+  #taste.jiji{animation:jiji .55s linear both;}
+  @keyframes jiji{0%{opacity:0}10%{opacity:1}18%{opacity:.1}28%{opacity:1}36%{opacity:.2}46%{opacity:.85}55%{opacity:.1}70%,100%{opacity:1}}
+  #tName{writing-mode:vertical-rl;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:22px;letter-spacing:.08em;}
+  #tCode{writing-mode:vertical-rl;font-family:'Syne Mono',monospace;font-size:9px;color:var(--tc,var(--core));text-shadow:0 0 4px var(--tc,var(--core));letter-spacing:.1em;}
+
+  /* ---------- 下の小さな文字 ---------- */
+  .mono{font-family:'Syne Mono',monospace;}
+  #br{position:fixed;right:14px;bottom:24px;z-index:4;pointer-events:none;text-align:right;font-size:10px;line-height:1.7;color:#6B6470;letter-spacing:.06em;}
+  #lv{color:var(--core);text-shadow:0 0 2px var(--fz),0 0 6px var(--core),0 0 16px var(--core);}
+  #nogl{display:none;}
+  #bl{position:fixed;left:14px;bottom:24px;z-index:4;pointer-events:none;font-size:9px;color:#6B6470;letter-spacing:.08em;}
+
+  /* ---------- スクロールで流れる文字 ---------- */
+  #chu{position:absolute;top:150svh;left:58%;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:40px;white-space:nowrap;--tc:var(--core);--tf:var(--fz);--tb:var(--bot);}
+  #seibun{position:absolute;top:250svh;left:52%;font-size:10px;line-height:1.9;color:#6B6470;white-space:nowrap;letter-spacing:.08em;transform:rotate(-2deg);}
+  #seibun b{font-weight:400;color:var(--core);text-shadow:0 0 6px var(--core);}
+  #gochi{position:absolute;top:356svh;left:50%;transform:translateX(-50%) rotate(-6deg);text-align:center;white-space:nowrap;}
+  #gochi .en{font-family:'Yellowtail',cursive;font-size:72px;line-height:1;}
+  #gochi .ja{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;letter-spacing:.3em;margin-top:6px;}
+
+  /* ---------- 泡のネオン文字 ---------- */
+  .pop{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;white-space:nowrap;line-height:1;
+    text-shadow:0 0 2px #FFFFFF,0 0 6px currentColor,0 0 16px currentColor,0 0 34px currentColor;}
+  .pop.kana{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;}
+  .pop.en{font-family:'Yellowtail',cursive;}
+
+  /* ---------- フォールバック ---------- */
+  #fb{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;}
+  body.nogl #fb{display:block;}
+  body.nogl #gl{display:none;}
+  body.nogl #nogl{display:block;}
+  #fbHaze{position:absolute;left:50%;top:430px;width:120vw;height:620px;transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse 40% 45% at 50% 50%, color-mix(in srgb, var(--core) 8%, transparent), transparent 70%);}
+  #fbSvg{position:absolute;left:50%;top:178px;width:56vw;max-width:300px;transform:translateX(-50%);overflow:visible;}
+  #fbCounter{position:absolute;left:0;right:0;top:700px;bottom:0;background:linear-gradient(#0A0A0D,#000);}
+  #fbB{position:absolute;left:50%;top:178px;width:56vw;max-width:300px;height:0;transform:translateX(-50%);}
+  .fbb{position:absolute;width:7px;height:7px;border-radius:50%;border:1px solid rgba(244,247,255,.7);
+    box-shadow:0 0 4px var(--fz), inset 0 0 3px var(--fz);animation:fbRise linear infinite;}
+  @keyframes fbRise{0%{transform:translateY(0) scale(.6);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(var(--rise)) scale(1);opacity:0}}
+  .fbSoda1{stop-color:var(--core);} .fbSoda0{stop-color:var(--bot);}
+  #fbSodaRect{transition:y .3s;}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="fb">
+  <div id="fbHaze"></div>
+  <div id="fbCounter"></div>
+  <svg id="fbSvg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fbSodaG" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" class="fbSoda0"/><stop offset="1" class="fbSoda1"/>
+      </linearGradient>
+      <radialGradient id="fbIceG" cx="38%" cy="32%" r="70%">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#FFF6E6"/><stop offset=".6" stop-color="#FFF1D6"/><stop offset="1" stop-color="#C9B48E"/>
+      </radialGradient>
+      <radialGradient id="fbCherryG" cx="35%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#FFD9DE"/><stop offset=".18" stop-color="#D0102B"/><stop offset="1" stop-color="#5A0010"/>
+      </radialGradient>
+      <clipPath id="fbBowl"><path d="M49 36 C 54 120, 64 166, 100 188 C 136 166, 146 120, 151 36 Z"/></clipPath>
+      <filter id="fbGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <line x1="112" y1="172" x2="170" y2="-24" stroke="#F4F7FF" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    <g clip-path="url(#fbBowl)">
+      <rect id="fbSodaRect" x="0" y="52" width="200" height="200" fill="url(#fbSodaG)" filter="url(#fbGlow)"/>
+    </g>
+    <circle cx="100" cy="46" r="36" fill="url(#fbIceG)"/>
+    <path d="M108 14 C 110 0, 118 -10, 130 -16" stroke="#3B2A12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="106" cy="18" r="11" fill="url(#fbCherryG)"/>
+    <path d="M44 30 C 50 120, 60 170, 93 194 L 96 200 L 96 262 C 96 270, 62 272, 52 279 L 148 279 C 138 272, 104 270, 104 262 L 104 200 L 107 194 C 140 170, 150 120, 156 30" fill="none" stroke="#F4F7FF" stroke-width="1.5" filter="url(#fbGlow)"/>
+    <ellipse cx="100" cy="30" rx="56" ry="5" fill="none" stroke="#F4F7FF" stroke-width="1.2" filter="url(#fbGlow)"/>
+  </svg>
+  <div id="fbB"></div>
+</div>
+
+<div id="flow">
+  <div id="chu" class="tSodaS">ちゅー</div>
+  <div id="seibun" class="mono">CO2 <b id="s1">3.2</b>vol / ICE <b id="s2">3</b>pcs / CHERRY <b id="s3">1</b> / CREAM <b id="s4">46</b>g</div>
+  <div id="gochi"><div class="en tCream">Gochisousama</div><div class="ja tCreamS">ごちそうさま</div></div>
+</div>
+
+<div id="sign">
+  <div class="wire" style="left:24%"></div><div class="wire" style="left:76%"></div>
+  <div class="row" id="r1"><span class="ln"></span><span class="tCreamS">喫茶</span><span class="ln"></span></div>
+  <div class="row tRed" id="r2"></div>
+  <div class="row tCreamS" id="r3"></div>
+  <div id="open" class="tRed">OPEN</div>
+</div>
+
+<div id="taste"><div id="tName" class="tSodaS">メロン</div><div id="tCode">#3DFF8C</div></div>
+
+<div id="br" class="mono">
+  <div>CREAM SODA ……… ¥580</div>
+  <div>LEVEL <span id="lv">100%</span></div>
+  <div id="no">NO.0001</div>
+  <div id="nogl">no gl / still fizzing</div>
+</div>
+<div id="bl" class="mono">scroll to sip</div>
+
+<script>
+(function(){
+  var F = [
+    { name:'メロン',       core:'#3DFF8C', bot:'#00602E', fz:'#B8FFD6' },
+    { name:'ブルーハワイ', core:'#1EB6FF', bot:'#003C7A', fz:'#BDEBFF' },
+    { name:'いちご',       core:'#FF4F7B', bot:'#6E0026', fz:'#FFD0DC' }
+  ];
+  var S = window.NCS = { F:F, flavor:0, p:0, vel:0, px:0, py:0, burst:0, redF:1, ready:false, fell:false };
+  var root = document.documentElement;
+  var $ = function(id){ return document.getElementById(id); };
+
+  // 看板の文字を1文字ずつ span に
+  var r2 = $('r2'), r3 = $('r3');
+  'NeonCreamSoda'.split('').forEach(function(c){ var s=document.createElement('span'); s.textContent=c; r2.appendChild(s); });
+  'クリームソーダ'.split('').forEach(function(c){ var s=document.createElement('span'); s.textContent=c; r3.appendChild(s); });
+  var letters = r2.children, kana = r3.children;
+
+  // ---- 看板の点滅 ----
+  var redOff = 0;
+  function updRed(){ S.redF = S.black ? 0 : (redOff > 0 ? 0.4 : 1); }
+  function flickerLetters(){
+    var n = 2 + Math.floor(Math.random()*3), idx = [];
+    while (idx.length < n){ var k = Math.floor(Math.random()*letters.length); if (idx.indexOf(k) < 0) idx.push(k); }
+    var times = 2 + Math.floor(Math.random()*3), step = 0;
+    function tick(){
+      var off = step % 2 === 0;
+      idx.forEach(function(k){ letters[k].classList.toggle('off', off); });
+      redOff = off ? 1 : 0; updRed();
+      step++;
+      if (step < times*2) setTimeout(tick, 80); else { idx.forEach(function(k){ letters[k].classList.remove('off'); }); redOff = 0; updRed(); }
+    }
+    tick();
+    setTimeout(flickerLetters, 12000 + Math.random()*13000);
+  }
+  setTimeout(flickerLetters, 9000 + Math.random()*6000);
+  function relightKana(){
+    for (var i=0;i<kana.length;i++) kana[i].classList.add('off');
+    for (var j=0;j<kana.length;j++) (function(j){ setTimeout(function(){ kana[j].classList.remove('off'); }, 180 + j*120); })(j);
+  }
+  setInterval(relightKana, 40000);
+  S.blackout = function(){
+    var sg = $('sign'); sg.classList.add('black'); S.black = true; updRed();
+    setTimeout(function(){ sg.classList.remove('black'); S.black = false; updRed(); }, 150);
+  };
+
+  // ---- 味 ----
+  var taste = $('taste');
+  function tagVars(f){ taste.style.setProperty('--tc', f.core); taste.style.setProperty('--tf', f.fz); taste.style.setProperty('--tb', f.bot); }
+  tagVars(F[0]);
+  S.setFlavor = function(i){
+    S.flavor = i; var f = F[i];
+    root.style.setProperty('--core', f.core); root.style.setProperty('--bot', f.bot); root.style.setProperty('--fz', f.fz);
+    taste.classList.remove('jiji'); taste.classList.add('out');
+    setTimeout(function(){
+      $('tName').textContent = f.name; $('tCode').textContent = f.core; tagVars(f);
+      taste.classList.remove('out'); void taste.offsetWidth; taste.classList.add('jiji');
+    }, 450);
+  };
+  S.setNo = function(n){ $('no').textContent = 'NO.' + ('000' + n).slice(-4); };
+
+  // ---- 泡のネオン文字（DOM 使い回し、最大4個） ----
+  var WORDS = ['シュワ','ぱち','pop','fizz','しゅわわ','ぷつ','♡','喫茶'];
+  var pool = [];
+  for (var i=0;i<4;i++){ var sp=document.createElement('span'); sp.className='pop'; document.body.appendChild(sp); pool.push({ el:sp, busy:false }); }
+  S.pop = function(x, y){
+    var slot = null; for (var i=0;i<pool.length;i++) if (!pool[i].busy){ slot = pool[i]; break; }
+    if (!slot) return false;
+    slot.busy = true;
+    var w = WORDS[Math.floor(Math.random()*WORDS.length)];
+    var el = slot.el;
+    el.textContent = w;
+    el.className = 'pop ' + (/^[a-z]/.test(w) ? 'en' : 'kana');
+    el.style.fontSize = (12 + Math.random()*6).toFixed(1) + 'px';
+    el.style.color = Math.random() < 0.1 ? '#FF2B3D' : F[S.flavor].fz;
+    var r = (Math.random()*24 - 12).toFixed(1);
+    var b = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) rotate(' + r + 'deg) ';
+    var T = function(dy, s){ return b + 'translateY(' + dy + 'px) scale(' + s + ')'; };
+    var a = el.animate([
+      { transform:T(0,.4),   opacity:1, offset:0 },
+      { transform:T(-2,1.1), opacity:1, offset:.11 },
+      { transform:T(-4,1),   opacity:1, offset:.22 },
+      { transform:T(-28,1),  opacity:1, offset:.74 },
+      { transform:T(-28,1),  opacity:0, offset:.79 },
+      { transform:T(-29,1),  opacity:1, offset:.85 },
+      { transform:T(-29,1),  opacity:0, offset:.9 },
+      { transform:T(-30,1),  opacity:1, offset:.95 },
+      { transform:T(-30,1),  opacity:0, offset:1 }
+    ], { duration:1150, easing:'linear', fill:'forwards' });
+    a.onfinish = function(){ slot.busy = false; };
+    return true;
+  };
+
+  // ---- 入力 ----
+  addEventListener('pointermove', function(e){ S.px = (e.clientX/innerWidth)*2-1; S.py = (e.clientY/innerHeight)*2-1; }, { passive:true });
+  addEventListener('deviceorientation', function(e){
+    if (e.gamma == null) return;
+    S.px = Math.max(-1, Math.min(1, e.gamma/30)); S.py = Math.max(-1, Math.min(1, ((e.beta||45)-45)/30));
+  }, { passive:true });
+  addEventListener('pointerdown', function(){ S.burst += 20; }, { passive:true });
+
+  // ---- DOM の毎フレーム（スクロール・流れる文字） ----
+  var lastY = scrollY, lastT = performance.now(), chu = $('chu'), seibun = $('seibun');
+  var sv = [3.2, 3, 1, 46], sAcc = 0;
+  function domTick(now){
+    var dt = Math.min(0.1, (now - lastT)/1000) || 0.016; lastT = now;
+    var y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    S.p = Math.max(0, Math.min(1, y / max));
+    var v = (y - lastY) / dt; lastY = y;
+    S.vel = S.vel + (v - S.vel) * Math.min(1, dt*12);
+    $('lv').textContent = Math.round(100 - 88*S.p) + '%';
+    // 「ちゅー」はストローの横を斜めに
+    var rc = chu.getBoundingClientRect();
+    if (rc.bottom > -100 && rc.top < innerHeight + 100){
+      var off = (rc.top + rc.height/2 - innerHeight*0.45);
+      chu.style.transform = 'translateX(' + (off*0.45).toFixed(1) + 'px) rotate(-24deg)';
+    }
+    var rs = seibun.getBoundingClientRect();
+    if (rs.bottom > 0 && rs.top < innerHeight){
+      sAcc += dt;
+      if (sAcc > 0.14){ sAcc = 0;
+        sv[0] = sv[0] >= 3.9 ? 2.6 : sv[0] + 0.1; sv[1] = (sv[1] % 9) + 1; sv[2] = (sv[2] % 9) + 1; sv[3] = sv[3] >= 99 ? 10 : sv[3] + 1;
+        $('s1').textContent = sv[0].toFixed(1); $('s2').textContent = sv[1]; $('s3').textContent = sv[2]; $('s4').textContent = sv[3];
+      }
+    }
+    if (S.fell) fbTick(dt);
+    requestAnimationFrame(domTick);
+  }
+  requestAnimationFrame(domTick);
+
+  // ---- フォールバック（CSS/SVG のクリームソーダ） ----
+  var fbFlavorTimer = null, fbCup = 1;
+  function fbTick(dt){
+    var r = document.getElementById('fbSodaRect');
+    if (r) r.setAttribute('y', (52 + (188-52-14) * (S.p*0.88)).toFixed(1));
+  }
+  S.fallback = function(){
+    if (S.fell) return; S.fell = true;
+    document.body.classList.add('nogl');
+    var c = $('gl'); if (c && c.parentNode) c.parentNode.removeChild(c);
+    var box = $('fbB');
+    for (var i=0;i<14;i++){
+      var b = document.createElement('div'); b.className = 'fbb';
+      var lx = 34 + Math.random()*30, startY = 150 + Math.random()*20;   // svg座標→%（幅200基準）
+      b.style.left = lx + '%';
+      b.dataset.lx = lx;
+      b.style.top = 'calc(56vw * ' + (startY/200).toFixed(3) + ')';
+      b.style.setProperty('--rise', 'calc(-56vw * ' + ((startY-56)/200).toFixed(3) + ')');
+      b.style.animationDuration = (2.2 + Math.random()*2.2).toFixed(2) + 's';
+      b.style.animationDelay = (-Math.random()*4).toFixed(2) + 's';
+      b.addEventListener('animationiteration', function(e){
+        if (Math.random() < 1/5.5){
+          var bx = e.target.getBoundingClientRect(), fr = $('fbB').getBoundingClientRect();
+          var svgW = fr.width;
+          S.pop(bx.left + bx.width/2, fr.top + svgW * (56/200) - 4);
+        }
+      });
+      box.appendChild(b);
+    }
+    fbFlavorTimer = setInterval(function(){
+      fbCup++; S.setNo(fbCup); S.blackout(); S.setFlavor((S.flavor + 1) % 3);
+    }, 70000);
+  };
+
+  // WebGL が無ければ即フォールバック、8秒で描画が始まらなければフォールバック
+  (function(){
+    var ok = false;
+    try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e){ ok = false; }
+    if (!ok) S.fallback();
+    setTimeout(function(){ if (!S.ready) S.fallback(); }, 8000);
+  })();
+})();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+const S = window.NCS;
+if (!S.fell) start().catch((e) => { console.error(e); S.fallback(); });
+
+async function start(){
+  const THREE = await import('three');
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+  const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+  const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js');
+  if (S.fell) return;
+
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const PR = Math.min(window.devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(PR);
+  renderer.setClearColor(0x000000, 1);   // 地の #040306 は下の背景板で出す（RT へのクリア色が二重に sRGB 化されるため）
+  renderer.toneMapping = THREE.NoToneMapping;
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); S.fallback(); });
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+  const camTarget = new THREE.Vector3(0, 0.25, 0);
+  const CAM_D = 8.2;
+  scene.add(camera);
+  const bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShaderMaterial({
+    depthWrite: false, uniforms: { uC: { value: new THREE.Color('#040306') } },
+    vertexShader: `void main(){ gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 uC; void main(){ gl_FragColor = vec4(uC, 1.0); }`,
+  }));
+  bgPlane.position.z = -60; bgPlane.renderOrder = -1000; camera.add(bgPlane);
+
+  const col = (h) => new THREE.Color(h);
+  const FL = S.F.map(f => ({ core: col(f.core), bot: col(f.bot), fz: col(f.fz) }));
+
+  // ---------- 寸法 ----------
+  const COUNTER_Y = -1.52;
+  const BOT_Y = -0.655, TOP_Y = 1.0;            // ソーダの底・グラス内の上限
+  const LV_BOT = -0.62, LV_TOP = 0.95;          // 液面の範囲（uLevel 0→1）
+  const ICE_R = 0.4;
+  const IN = [[0,-0.66],[0.2,-0.63],[0.37,-0.5],[0.455,-0.25],[0.495,0.1],[0.535,0.6],[0.575,1.05],[0.595,1.3]];
+  function innerR(y){
+    if (y <= IN[0][1]) return 0;
+    for (let i = 0; i < IN.length-1; i++){ const a = IN[i], b = IN[i+1]; if (y <= b[1]) return a[0] + (b[0]-a[0])*(y-a[1])/(b[1]-a[1]); }
+    return IN[IN.length-1][0];
+  }
+
+  // ---------- 共有 uniform ----------
+  const U = {
+    uTime: { value: 0 },
+    uRim: { value: 0 }, uBody: { value: 0 },
+    uLevelY: { value: BOT_Y },
+    uTilt: { value: new THREE.Vector2() },
+    uSwitch: { value: -0.1 },
+    uCoreA: { value: FL[0].core.clone() }, uBotA: { value: FL[0].bot.clone() },
+    uCoreB: { value: FL[0].core.clone() }, uBotB: { value: FL[0].bot.clone() },
+    uCore: { value: FL[0].core.clone() }, uFz: { value: FL[0].fz.clone() },
+    uCream: { value: 0 }, uStreak: { value: 0 }, uI: { value: 1 },
+    uCreamC: { value: col('#FFF6E6') },
+    uRip: { value: Array.from({ length: 6 }, () => new THREE.Vector3(0, 0, -99)) },
+  };
+
+  const SN = /* glsl */`
+vec3 m289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 m289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 perm(vec4 x){return m289(((x*34.0)+10.0)*x);}
+vec4 tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float sn(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=m289(i);
+  vec4 p=perm(perm(perm(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.5-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 105.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+  // ---------- 環境マップ（手続き生成。味が変わるときだけ作り直す） ----------
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x000000);
+  function panel(w, h, pos){
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }));
+    m.position.copy(pos); m.lookAt(0, 0, 0); envScene.add(m); return m;
+  }
+  const pRed = panel(12, 1.8, new THREE.Vector3(0, 6, 1.5));     pRed.material.color.set('#FF2B3D').multiplyScalar(2.2);
+  const pWin = panel(1.5, 4.2, new THREE.Vector3(-5, 4, 3.5));   pWin.material.color.set('#FFFFFF').multiplyScalar(2.8);
+  const pBand = panel(0.3, 11, new THREE.Vector3(6.2, 0.5, 1));  pBand.material.color.set('#FFE6B8').multiplyScalar(1.6);
+  const pSoda = panel(13, 2.2, new THREE.Vector3(0, -5.5, 1.5));
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  let envRT = null;
+  function buildEnv(core){
+    pSoda.material.color.copy(core).multiplyScalar(1.5);
+    const rt = pmrem.fromScene(envScene, 0.02);
+    scene.environment = rt.texture;
+    if (envRT) envRT.dispose();
+    envRT = rt;
+  }
+  buildEnv(FL[0].core);
+
+  const envMats = [];
+  function regEnv(m){ m.userData.baseEnv = m.envMapIntensity; envMats.push(m); return m; }
+
+  // ---------- マテリアル ----------
+  function makeGlass(op, side, footOp){
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xF4F7FF, transparent: true, opacity: op, roughness: 0.02, metalness: 0,
+      clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, side, depthWrite: false,
+    });
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uRim = U.uRim; sh.uniforms.uBody = U.uBody; sh.uniforms.uFootOp = { value: footOp };
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying float vGY;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGY = position.y;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vGY; uniform float uRim; uniform float uBody; uniform float uFootOp;')
+        .replace('#include <opaque_fragment>', /* glsl */`
+          float gFr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 3.0);
+          float gA = diffuseColor.a;
+          if (vGY < -0.66) gA = max(gA, uFootOp);
+          vec3 gSpC = outgoingLight - totalDiffuse;
+          float gSp = max(gSpC.r, max(gSpC.g, gSpC.b));
+          gA = max(gA, clamp(gSp * 0.45, 0.0, 0.7));
+          outgoingLight = (gSpC + totalDiffuse * 0.06) * uBody + vec3(0.957, 0.969, 1.0) * gFr * 1.1 * uRim;
+          diffuseColor.a = gA * uBody + clamp(gFr * 0.7, 0.0, 1.0) * uRim;
+          #include <opaque_fragment>`);
+    };
+    m.customProgramCacheKey = () => 'ncs-glass-' + footOp;
+    return regEnv(m);
+  }
+
+  const glassGroup = new THREE.Group();
+  scene.add(glassGroup);
+
+  // グラス（脚付きフロートグラス、Lathe 48分割）
+  const OUT = [[0.0,-1.52],[0.40,-1.52],[0.44,-1.505],[0.43,-1.475],[0.25,-1.44],[0.1,-1.37],[0.066,-1.2],[0.064,-0.98],[0.1,-0.84],[0.24,-0.73],[0.39,-0.55],[0.475,-0.27],[0.515,0.1],[0.555,0.6],[0.595,1.05],[0.62,1.3]];
+  const outC = new THREE.CatmullRomCurve3(OUT.map(p => new THREE.Vector3(p[0], p[1], 0)), false, 'centripetal');
+  const inC = new THREE.CatmullRomCurve3(IN.slice().reverse().map(p => new THREE.Vector3(p[0], p[1], 0)), false, 'centripetal');
+  const prof = [...outC.getPoints(70), ...inC.getPoints(36)].map(v => new THREE.Vector2(Math.max(0, v.x), v.y));
+  const glassGeo = new THREE.LatheGeometry(prof, 48);
+  const glassBack = new THREE.Mesh(glassGeo, makeGlass(0.12, THREE.BackSide, 0.3)); glassBack.renderOrder = 1;
+  const glassFront = new THREE.Mesh(glassGeo, makeGlass(0.12, THREE.FrontSide, 0.3)); glassFront.renderOrder = 10;
+  glassGroup.add(glassBack, glassFront);
+
+  // ソーダ（発光する液体。object 空間で液面を切る＝映り込み複製でもそのまま使える）
+  const sodaPts = [];
+  for (let i = 0; i <= 40; i++){ const y = BOT_Y + (TOP_Y - BOT_Y) * i / 40; sodaPts.push(new THREE.Vector2(i === 0 ? 0 : innerR(y) * 0.97, y)); }
+  const sodaMat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: /* glsl */`varying vec3 vP; varying vec3 vN; varying vec3 vV;
+      void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: /* glsl */`
+      uniform float uTime, uLevelY, uSwitch, uCream, uStreak, uI;
+      uniform vec2 uTilt; uniform vec3 uCoreA, uBotA, uCoreB, uBotB, uCreamC;
+      varying vec3 vP; varying vec3 vN; varying vec3 vV;
+      ${SN}
+      void main(){
+        float surf = uLevelY + uTilt.x*vP.x + uTilt.y*vP.z;
+        if (vP.y > surf) discard;
+        float h = clamp((vP.y - (${BOT_Y.toFixed(3)})) / max(surf - (${BOT_Y.toFixed(3)}), 0.05), 0.0, 1.0);
+        float gh = (vP.y - (${BOT_Y.toFixed(3)})) / ${(TOP_Y - BOT_Y).toFixed(3)};
+        float b = uSwitch + sn(vec3(vP.xz*4.0, uTime*0.6)) * 0.035;
+        float k = smoothstep(b + 0.012, b - 0.012, gh);
+        vec3 core = mix(uCoreA, uCoreB, k); vec3 bot = mix(uBotA, uBotB, k);
+        vec3 c = mix(bot, core, pow(h, 0.85));
+        float st = sn(vec3(vP.x*5.0, vP.y*1.3 - uTime*0.22, vP.z*5.0));
+        c *= 0.82 + 0.3*st;
+        float fr = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.0);
+        c += core * fr * 0.5;
+        float ln = exp(-pow((gh - b)/0.01, 2.0)) * step(0.0, uSwitch) * step(uSwitch, 1.04);
+        c += mix(core, vec3(1.0), 0.4) * ln * 1.2;
+        float cr = uCream * smoothstep(0.7, 0.97, h);
+        c = mix(c, uCreamC*0.9, cr*0.7);
+        float ang = atan(vP.z, vP.x);
+        float s2 = sn(vec3(ang*1.6 + vP.y*2.2 + uTime*0.08, vP.y*1.4 + uTime*0.3, uTime*0.05));
+        float strk = smoothstep(0.07, 0.0, abs(s2)) * uStreak * smoothstep(0.3, 0.85, h);
+        c = mix(c, uCreamC, strk*0.65);
+        c *= gl_FrontFacing ? 0.55 : 0.36;
+        gl_FragColor = vec4(c*uI, 1.0);
+      }`,
+  });
+  const soda = new THREE.Mesh(new THREE.LatheGeometry(sodaPts, 48), sodaMat); soda.renderOrder = 5;
+  glassGroup.add(soda);
+
+  // 液面（同心円の波＋泡の波紋）
+  const discGeo = new THREE.CircleGeometry(1, 48); discGeo.rotateX(-Math.PI / 2);
+  const surfMat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: /* glsl */`varying vec2 vL; varying vec3 vW;
+      void main(){ vL = position.xz; vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: /* glsl */`
+      uniform float uTime, uI; uniform vec3 uCore, uFz; uniform vec3 uRip[6];
+      varying vec2 vL; varying vec3 vW;
+      void main(){
+        float d = length(vL);
+        float wave = sin(d*30.0 - uTime*2.4)*0.5 + 0.5;
+        float rip = 0.0;
+        for (int i = 0; i < 6; i++){
+          float age = uTime - uRip[i].z;
+          if (age < 0.0 || age > 1.4) continue;
+          float rd = distance(vW.xz, uRip[i].xy);
+          rip += exp(-pow((rd - age*0.32)/0.012, 2.0)) * (1.0 - age/1.4);
+        }
+        float edge = smoothstep(0.8, 1.0, d);
+        vec3 c = uCore*(0.3 + 0.1*wave) + uFz*rip*1.1 + uFz*edge*0.55;
+        gl_FragColor = vec4(c*uI, 1.0);
+      }`,
+  });
+  const surf = new THREE.Mesh(discGeo, surfMat); surf.renderOrder = 6; glassGroup.add(surf);
+
+  // クリーム層（溶けたアイス）
+  const creamMat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: /* glsl */`varying vec2 vL; void main(){ vL = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: /* glsl */`
+      uniform float uTime, uCream; uniform vec3 uCreamC; varying vec2 vL;
+      ${SN}
+      void main(){
+        float d = length(vL);
+        float n = sn(vec3(vL*3.0, uTime*0.12));
+        float spread = 0.4 + 0.65*clamp(uCream/0.8, 0.0, 1.0);
+        float m = smoothstep(spread, spread - 0.18, d + n*0.09);
+        float a = m * uCream;
+        if (a < 0.003) discard;
+        gl_FragColor = vec4(uCreamC*(0.92 + 0.12*n), a);
+      }`,
+  });
+  const creamDisc = new THREE.Mesh(discGeo, creamMat); creamDisc.renderOrder = 8; glassGroup.add(creamDisc);
+
+  // 氷（RoundedBox ×3）
+  const cubeMat = makeGlass(0.25, THREE.FrontSide, 0.25);
+  cubeMat.emissive = FL[0].core.clone().multiplyScalar(0.3);
+  const cubeGeo = new RoundedBoxGeometry(0.25, 0.25, 0.25, 2, 0.05);
+  const cubes = [[2.4, 0.34, 7.3, 0.2], [0.55, 0.35, 9.1, 1.7], [4.25, 0.3, 10.7, 3.1]].map(([ang, rad, T, ph]) => {
+    const m = new THREE.Mesh(cubeGeo, cubeMat); m.renderOrder = 9;
+    m.userData = { ang, rad, T, ph, clink: 0 };
+    glassGroup.add(m); return m;
+  });
+
+  // バニラアイス（ディッシャーのひだ付き）
+  let iceGeo = new THREE.IcosahedronGeometry(1, 4);
+  iceGeo.deleteAttribute('normal'); iceGeo.deleteAttribute('uv');
+  iceGeo = mergeVertices(iceGeo, 1e-5);
+  {
+    const pos = iceGeo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++){
+      v.fromBufferAttribute(pos, i).normalize();
+      const az = Math.atan2(v.z, v.x);
+      let g = 0;
+      [0.6, 0.3, 0.02, -0.28].forEach((c, k) => { const cc = c + 0.06*Math.sin(az*2 + k*1.7); g += Math.exp(-(((v.y - cc)/0.045) ** 2)); });
+      let r = 1 - 0.05*g + 0.02*Math.sin(az*5 + v.y*4);
+      if (v.y < -0.55) r *= 1 - (-0.55 - v.y)*0.35;
+      pos.setXYZ(i, v.x*r*ICE_R, v.y*r*ICE_R, v.z*r*ICE_R);
+    }
+    iceGeo.computeVertexNormals();
+  }
+  const iceMat = regEnv(new THREE.MeshPhysicalMaterial({ color: 0xFFF1D6, roughness: 0.55, sheen: 0.6, sheenColor: 0xFFFFFF, envMapIntensity: 0.35, emissive: 0xFFF1D6, emissiveIntensity: 0.18 }));
+  iceMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vIY;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvIY = position.y / ' + ICE_R.toFixed(3) + ';');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vIY;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(0.15, 0.55, smoothstep(-0.25, 0.15, vIY));');
+  };
+  const ice = new THREE.Mesh(iceGeo, iceMat); ice.visible = false; glassGroup.add(ice);
+
+  // さくらんぼ
+  const cherryGeo = new THREE.SphereGeometry(0.105, 28, 20);
+  {
+    const pos = cherryGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++){
+      let x = pos.getX(i), y = pos.getY(i) * 1.06, z = pos.getZ(i);
+      if (y > 0) y -= 0.028 * Math.exp(-(x*x + z*z) / 0.0018);
+      pos.setXYZ(i, x, y, z);
+    }
+    cherryGeo.computeVertexNormals();
+  }
+  const cherryMat = regEnv(new THREE.MeshPhysicalMaterial({ color: 0xD0102B, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.3 }));
+  const cherry = new THREE.Group();
+  const cherryBall = new THREE.Mesh(cherryGeo, cherryMat); cherry.add(cherryBall);
+  const stemCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.08, 0), new THREE.Vector3(0.015, 0.2, -0.01), new THREE.Vector3(0.08, 0.33, -0.03), new THREE.Vector3(0.17, 0.4, -0.05)]);
+  const stem = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 20, 0.011, 6, false), new THREE.MeshStandardMaterial({ color: 0x3B2A12, roughness: 0.45 }));
+  cherry.add(stem); cherry.visible = false; glassGroup.add(cherry);
+
+  // ストロー（ガラスの中空＋液柱＋クロームの口金）
+  const chromeMat = regEnv(new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, metalness: 1, roughness: 0.05, envMapIntensity: 1.5 }));
+  const SB = new THREE.Vector3(0.08, -0.55, -0.12), ST = new THREE.Vector3(0.74, 1.93, -0.04);
+  const sDir = ST.clone().sub(SB); const SL = sDir.length(); sDir.normalize();
+  const straw = new THREE.Group(); straw.position.copy(SB); straw.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sDir);
+  const strawBaseQ = straw.quaternion.clone();
+  glassGroup.add(straw);
+  const strawGeo = new THREE.CylinderGeometry(0.045, 0.045, SL, 18, 1, true); strawGeo.translate(0, SL/2, 0);
+  const strawMat = makeGlass(0.2, THREE.DoubleSide, 0.2);
+  const strawMesh = new THREE.Mesh(strawGeo, strawMat); strawMesh.renderOrder = 11; straw.add(strawMesh);
+  const colGeo = new THREE.CylinderGeometry(0.03, 0.03, SL, 12, 1, false); colGeo.translate(0, SL/2, 0);
+  const colU = { uCut: { value: 0 } };
+  const colMat = new THREE.ShaderMaterial({
+    uniforms: Object.assign(colU, { uCore: U.uCore, uFz: U.uFz, uI: U.uI }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`varying float vS; varying vec3 vN; varying vec3 vV;
+      void main(){ vS = position.y; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: /* glsl */`uniform float uCut, uI; uniform vec3 uCore, uFz; varying float vS; varying vec3 vN; varying vec3 vV;
+      void main(){ if (vS > uCut) discard; float fr = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.0);
+        float tip = smoothstep(uCut-0.05, uCut, vS);
+        gl_FragColor = vec4((uCore*0.75 + uFz*fr*0.6 + uFz*tip*0.8)*uI, 1.0); }`,
+  });
+  const colMesh = new THREE.Mesh(colGeo, colMat); colMesh.renderOrder = 5; straw.add(colMesh);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.07, 24, 1, true), chromeMat);
+  ring.position.y = SL - 0.035; straw.add(ring);
+  const ringLip = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.012, 10, 24), chromeMat);
+  ringLip.rotation.x = Math.PI/2; ringLip.position.y = SL; straw.add(ringLip);
+  const ringLow = ringLip.clone(); ringLow.position.y = SL - 0.07; straw.add(ringLow);
+
+  // 長いスプーン（クローム）
+  const KB = new THREE.Vector3(-0.24, -0.32, 0.14), KT = new THREE.Vector3(-1.0, 2.05, 0.22);
+  const kDir = KT.clone().sub(KB); const KL = kDir.length(); kDir.normalize();
+  const spoon = new THREE.Group(); spoon.position.copy(KB); spoon.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), kDir);
+  glassGroup.add(spoon);
+  const handleGeo = new THREE.BoxGeometry(0.032, KL, 0.012, 1, 8, 1); handleGeo.translate(0, KL/2, 0);
+  { const p = handleGeo.attributes.position; for (let i = 0; i < p.count; i++){ const t = p.getY(i)/KL; p.setX(i, p.getX(i) * (0.8 + 0.6*t*t)); p.setZ(i, p.getZ(i) + Math.sin(t*3.1)*0.01); } handleGeo.computeVertexNormals(); }
+  spoon.add(new THREE.Mesh(handleGeo, chromeMat));
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), chromeMat); bowl.scale.set(0.085, 0.13, 0.022); bowl.position.set(0, -0.08, 0); spoon.add(bowl);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), chromeMat); knob.position.y = KL; knob.scale.set(1, 1.4, 0.6); spoon.add(knob);
+
+  // 泡（InstancedMesh 最大90）
+  const NB = 90;
+  const bubMat = regEnv(new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false, emissive: FL[0].fz.clone(), emissiveIntensity: 0.35, envMapIntensity: 2 }));
+  const bubbles = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), bubMat, NB);
+  bubbles.renderOrder = 7; bubbles.frustumCulled = false; glassGroup.add(bubbles);
+  const bx = new Float32Array(NB), by = new Float32Array(NB), bz = new Float32Array(NB), bv = new Float32Array(NB), bp = new Float32Array(NB), bs = new Float32Array(NB), ba = new Uint8Array(NB);
+  const M4 = new THREE.Matrix4();
+  for (let i = 0; i < NB; i++){ M4.makeScale(0, 0, 0); bubbles.setMatrixAt(i, M4); }
+
+  // しぶき
+  const NS = 10;
+  const splMat = new THREE.MeshBasicMaterial({ color: FL[0].fz.clone(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const splash = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), splMat, NS);
+  splash.renderOrder = 7; splash.frustumCulled = false; glassGroup.add(splash);
+  const sp = Array.from({ length: NS }, () => ({ x: 0, y: -9, z: 0, vx: 0, vy: 0, vz: 0, life: 0 }));
+  for (let i = 0; i < NS; i++){ M4.makeScale(0, 0, 0); splash.setMatrixAt(i, M4); }
+
+  // ストロー先端のぽこぽこ
+  const NSB = 5;
+  const sbub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), splMat, NSB);
+  sbub.renderOrder = 8; sbub.frustumCulled = false; glassGroup.add(sbub);
+  for (let i = 0; i < NSB; i++){ M4.makeScale(0, 0, 0); sbub.setMatrixAt(i, M4); }
+
+  // 注ぎ足しの光の筋（グラスの外、映り込み対象外）
+  const pourGeo = new THREE.CylinderGeometry(0.016, 0.016, 1, 8, 1, true); pourGeo.translate(0, 0.5, 0);
+  const pourMat = new THREE.MeshBasicMaterial({ color: FL[0].core.clone().multiplyScalar(1.6), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pour = new THREE.Mesh(pourGeo, pourMat); pour.renderOrder = 12; pour.position.x = -0.08; scene.add(pour);
+
+  // ---------- 黒い鏡のカウンター（逆さ複製＋グラデ板） ----------
+  const counterMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uNear: { value: col('#0A0A0D') }, uFar: { value: col('#000000') } },
+    vertexShader: /* glsl */`varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: /* glsl */`uniform vec3 uNear, uFar; varying vec3 vW;
+      void main(){
+        float r = length(vW.xz);
+        float a = mix(0.55, 1.0, smoothstep(0.3, 3.2, r));
+        vec3 c = mix(uNear, uFar, smoothstep(0.5, -7.0, vW.z));
+        float L = exp(-pow((vW.z-0.72)/0.004,2.0)) + exp(-pow((vW.z-1.38)/0.003,2.0)) + exp(-pow((vW.z-2.15)/0.005,2.0))
+                + exp(-pow((vW.z+0.55)/0.004,2.0)) + exp(-pow((vW.z-3.05)/0.006,2.0)) + exp(-pow((vW.z+1.6)/0.005,2.0));
+        c += vec3(1.0) * L * 0.05;
+        gl_FragColor = vec4(c, max(a, L*0.05));
+      }`,
+  });
+  const counter = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), counterMat);
+  counter.rotation.x = -Math.PI/2; counter.position.y = COUNTER_Y; counter.renderOrder = -50; scene.add(counter);
+
+  // 空気（グラスの後ろのソーダ色のもや）
+  const hazeMat = new THREE.ShaderMaterial({
+    uniforms: { uCore: U.uCore }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: /* glsl */`uniform vec3 uCore; varying vec2 vUv; void main(){ vec2 p = (vUv-0.5)*2.0; float d = dot(p,p); gl_FragColor = vec4(uCore*0.012*exp(-d*2.6), 1.0); }`,
+  });
+  const haze = new THREE.Mesh(new THREE.PlaneGeometry(5, 6), hazeMat); haze.position.set(0, 0.2, -1.4); haze.renderOrder = -40; scene.add(haze);
+
+  // ライト
+  const redLight = new THREE.PointLight(0xFF2B3D, 1.2, 0, 0); redLight.position.set(0, 3.6, -0.8); scene.add(redLight);
+  const sodaLight = new THREE.PointLight(FL[0].core.clone(), 0.8, 0, 0); sodaLight.position.set(0, -1.35, 1.2); scene.add(sodaLight);
+  const dir = new THREE.DirectionalLight(0xFFFFFF, 1.6); dir.position.set(2, 4, 5); scene.add(dir);
+
+  // 映り込み（グループの逆さ複製）
+  const refl = glassGroup.clone(true);
+  refl.scale.y = -1; refl.position.y = 2 * COUNTER_Y;
+  scene.add(refl);
+  const pairsA = [], pairsB = [];
+  glassGroup.traverse(o => pairsA.push(o)); refl.traverse(o => pairsB.push(o));
+  for (let i = 0; i < pairsA.length; i++){
+    const a = pairsA[i], b = pairsB[i];
+    b.renderOrder = a.renderOrder - 100;
+    if (a.isInstancedMesh) b.instanceMatrix = a.instanceMatrix;
+  }
+  function syncRefl(){
+    for (let i = 1; i < pairsA.length; i++){
+      const a = pairsA[i], b = pairsB[i];
+      b.position.copy(a.position); b.quaternion.copy(a.quaternion); b.scale.copy(a.scale); b.visible = a.visible;
+    }
+  }
+
+  // ---------- ポストプロセス ----------
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new ShaderPass({
+    uniforms: { tDiffuse: { value: null } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); c.rgb=clamp(c.rgb,0.0,1.6); if(c.r!=c.r||c.g!=c.g||c.b!=c.b) c.rgb=vec3(0.0); gl_FragColor=c; }`,
+  }));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth/2, innerHeight/2), 0.8, 0.55, 0.7);
+  composer.addPass(bloom);
+  const chroma = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uAmt: { value: 0.0008 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uAmt; varying vec2 vUv;
+      void main(){ vec2 c=vUv-0.5; float L=length(c); vec2 d = L>0.0001 ? c/L : vec2(0.0);
+        vec2 off = d*uAmt*smoothstep(0.25,0.7,L)*3.0;
+        float r=texture2D(tDiffuse,vUv+off).r; vec4 g=texture2D(tDiffuse,vUv); float b=texture2D(tDiffuse,vUv-off).b;
+        gl_FragColor=vec4(r,g.g,b,g.a); }`,
+  });
+  composer.addPass(chroma);
+  composer.addPass(new OutputPass());
+
+  function resize(){
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    composer.setPixelRatio(PR); composer.setSize(w, h);
+    bloom.setSize(Math.round(w*PR/2), Math.round(h*PR/2));
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---------- 状態 ----------
+  const CYCLE = 70, MELT = 55, VANISH = 58, DROP = 62;
+  let T0 = performance.now()/1000, last = T0, now = 0;
+  let cycleStart = null;          // おかわり周期の基準
+  let cupNo = 0, curFl = 0, prevFl = 0, swStart = -99;
+  let iceState = 'none', iceDropT = 0, bounceT = -99, landed = false;
+  let cherryState = 'none', cherryT = 0; const cherryFrom = new THREE.Vector3();
+  let level = 1, suck = 0, pourA = 0, tiltX = 0, tiltZ = 0, clinked = false, clinkT = -99;
+  let ripI = 0, quality = 0;
+  let creamFadeT = -99, creamVal = 0;
+  const v3 = new THREE.Vector3();
+
+  const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const surfY = (x, z) => U.uLevelY.value + tiltX*x + tiltZ*z;
+
+  function ripple(x, z){ const r = U.uRip.value[ripI]; r.set(x, z, now); ripI = (ripI + 1) % 6; }
+
+  function spawnBubble(i, burst){
+    const useCube = !burst && Math.random() < 0.3;
+    if (useCube){
+      const c = cubes[Math.floor(Math.random()*3)];
+      bx[i] = c.position.x + (Math.random()-0.5)*0.12; bz[i] = c.position.z + (Math.random()-0.5)*0.12; by[i] = c.position.y - 0.14;
+    } else {
+      by[i] = BOT_Y + 0.04 + Math.random()*(burst ? 0.08 : 0.2);
+      const r = Math.sqrt(Math.random()) * innerR(by[i]) * 0.8, a = Math.random()*Math.PI*2;
+      bx[i] = Math.cos(a)*r; bz[i] = Math.sin(a)*r;
+    }
+    bv[i] = 0.28 + Math.random()*0.32; bp[i] = Math.random()*6.283; bs[i] = 0.016 + Math.random()*0.013; ba[i] = 1;
+  }
+
+  function doSplash(x, y, z){
+    const n = 6 + Math.floor(Math.random()*5);
+    for (let i = 0; i < NS; i++){
+      const s = sp[i];
+      if (i >= n){ s.life = 0; continue; }
+      const a = Math.random()*Math.PI*2, v = 0.5 + Math.random()*0.7;
+      s.x = x + Math.cos(a)*0.3; s.z = z + Math.sin(a)*0.3; s.y = y;
+      s.vx = Math.cos(a)*v*0.6; s.vz = Math.sin(a)*v*0.6; s.vy = 1.3 + Math.random()*1.1; s.life = 1; s.r = 0.018 + Math.random()*0.02;
+    }
+  }
+
+  function setFlavor(i){
+    prevFl = curFl; curFl = i; swStart = now;
+    U.uCoreA.value.copy(FL[prevFl].core); U.uBotA.value.copy(FL[prevFl].bot);
+    U.uCoreB.value.copy(FL[i].core); U.uBotB.value.copy(FL[i].bot);
+    U.uSwitch.value = 0;
+    U.uFz.value.copy(FL[i].fz); bubMat.emissive.copy(FL[i].fz); splMat.color.copy(FL[i].fz);
+    buildEnv(FL[i].core);
+    S.setFlavor(i);
+  }
+
+  function onLand(){
+    cupNo++; S.setNo(cupNo);
+    if (cupNo > 1) setFlavor((cupNo - 1) % 3);
+    S.blackout();
+    bounceT = now; landed = true;
+    doSplash(ice.position.x, surfY(0, 0), ice.position.z);
+    ripple(0.25, 0.1); ripple(-0.2, -0.15);
+    creamFadeT = now;
+    if (cherryState === 'none'){ cherryState = 'wait'; cherryT = now + 0.3; }
+    else if (cherryState === 'float'){ cherryState = 'hop'; cherryT = now; cherryFrom.copy(cherry.position); }
+  }
+
+  // ---------- 品質の自動調整 ----------
+  let fpsFrames = 0, fpsT = null;
+  function adapt(){
+    quality++;
+    if (quality === 1){ refl.visible = false; }
+    else if (quality === 2){ /* 泡を 45 個に */ }
+    else if (quality === 3){ bloom.enabled = false; }
+  }
+
+  // ---------- ループ ----------
+  let raf = 0, running = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden){ running = false; cancelAnimationFrame(raf); }
+    else if (!running){ running = true; last = performance.now()/1000; raf = requestAnimationFrame(frame); }
+  });
+
+  function frame(){
+    if (S.fell){ running = false; return; }
+    raf = requestAnimationFrame(frame);
+    const tNow = performance.now()/1000;
+    const dt = Math.min(0.05, tNow - last); last = tNow;
+    now = tNow - T0;
+    U.uTime.value = now;
+
+    // FPS 計測（最初の3秒、その後2秒ごとに段階的に）
+    if (fpsT === null) fpsT = tNow;
+    fpsFrames++;
+    const span = quality === 0 ? 3 : 2;
+    if (tNow - fpsT >= span){
+      const fps = fpsFrames / (tNow - fpsT);
+      if (fps < 40 && quality < 3) adapt();
+      fpsFrames = 0; fpsT = tNow;
+    }
+
+    // 初期表示：縁のハイライト→本体→注がれる
+    U.uRim.value = Math.min(1, now / 0.3);
+    U.uBody.value = Math.min(1, Math.max(0, (now - 0.2) / 0.5));
+    const pourIntro = easeOut((now - 0.6) / 1.4);
+    if (cycleStart === null && now >= 2.0){ cycleStart = now - DROP; }
+
+    // スクロール → 液面
+    const target = 1 - 0.88 * S.p;
+    level += (target - level) * Math.min(1, dt*5);
+    const vel = S.vel;
+    if (vel > 5){ const st = Math.min(1, vel/900); suck = Math.max(suck, suck + (st - suck)*Math.min(1, dt*8)); }
+    else suck = Math.max(0, suck - dt/0.4);
+    if (vel < -5) pourA = Math.min(1, pourA + dt*6); else pourA = Math.max(0, pourA - dt*4);
+    const lvFrac = level * pourIntro;
+    U.uLevelY.value = LV_BOT + (LV_TOP - LV_BOT) * lvFrac + (pourIntro < 1 ? (BOT_Y - LV_BOT) * (1 - pourIntro) : 0);
+    const L = U.uLevelY.value;
+
+    // カメラ（18秒で ±12°、ポインタ・傾きで ±5°）
+    const yaw = THREE.MathUtils.degToRad(Math.sin(now * Math.PI*2 / 18) * 12 + S.px * 5);
+    const pitch = THREE.MathUtils.degToRad(10 + S.py * 3);
+    camera.position.set(camTarget.x + Math.sin(yaw)*Math.cos(pitch)*CAM_D, camTarget.y + Math.sin(pitch)*CAM_D, camTarget.z + Math.cos(yaw)*Math.cos(pitch)*CAM_D);
+    camera.lookAt(camTarget);
+
+    // 液面の傾き（ストロー側へ／カメラと逆へ）
+    const tx = -0.07*suck - S.px*0.035, tz = S.py*0.02;
+    tiltX += (tx - tiltX) * Math.min(1, dt*4); tiltZ += (tz - tiltZ) * Math.min(1, dt*4);
+    U.uTilt.value.set(tiltX, tiltZ);
+    const rL = Math.max(0.02, innerR(L) * 0.97);
+    surf.position.set(0, L, 0); surf.scale.setScalar(rL); surf.rotation.set(-Math.atan(tiltZ), 0, Math.atan(tiltX));
+    creamDisc.position.set(0, L + 0.004, 0); creamDisc.scale.setScalar(rL); creamDisc.rotation.copy(surf.rotation);
+    surf.visible = creamDisc.visible = pourIntro > 0.02;
+
+    // 味の切り替え（底から上へ 2.5 秒）
+    if (now - swStart < 2.6){
+      const k = (now - swStart) / 2.5;
+      U.uSwitch.value = Math.min(1.1, k * 1.1);
+      const kk = Math.min(1, k);
+      U.uCore.value.copy(FL[prevFl].core).lerp(FL[curFl].core, kk);
+      sodaLight.color.copy(U.uCore.value);
+      cubeMat.emissive.copy(U.uCore.value).multiplyScalar(0.3);
+      pourMat.color.copy(U.uCore.value).multiplyScalar(1.6);
+    } else if (U.uSwitch.value >= 0){
+      U.uSwitch.value = -0.1;
+      U.uCoreA.value.copy(FL[curFl].core); U.uBotA.value.copy(FL[curFl].bot);
+    }
+
+    // ---- おかわり周期 ----
+    let melt = 0;
+    if (cycleStart !== null){
+      let c = now - cycleStart;
+      if (c >= CYCLE){ cycleStart += CYCLE; c -= CYCLE; landed = false; }
+      // c: 0〜55 溶ける / 55〜58 消える / 〜62 さくらんぼだけ浮く / 62〜 おかわり落下→着水→ぷるん（〜70）
+      if (c >= DROP && !landed && iceState !== 'drop'){ iceState = 'drop'; iceDropT = now; ice.visible = true; ice.scale.set(1, 1, 1); ice.rotation.set(0, 0, 0); }
+      if (iceState === 'on' && c >= MELT && c < DROP && !landed){ iceState = 'vanish'; }
+      const restY = (m) => Math.max(L + 0.08 - 0.24*m, -0.28);
+      if (iceState === 'drop'){
+        const td = now - iceDropT;
+        const y = 4.4 - 7 * td * td;
+        const ry = restY(0);
+        ice.position.set(0, Math.max(y, ry), 0);
+        if (y <= ry){ iceState = 'on'; onLand(); }
+      }
+      if (iceState === 'on'){
+        const m = (c < MELT && !(c >= DROP)) ? c / MELT : 0;
+        melt = m;
+        let sy = 1 - 0.45*m, sxz = 1 + 0.15*m;
+        const tb = now - bounceT;
+        if (tb < 1.4){ const b = 1 - 0.3*Math.exp(-3.2*tb)*Math.cos(Math.PI*2*2.2*tb); sy *= b; sxz /= Math.sqrt(b); }
+        ice.scale.set(sxz, sy, sxz);
+        ice.position.set(0, restY(m), 0);
+        ice.rotation.y = now * 0.05;
+      }
+      if (iceState === 'vanish'){
+        const k = Math.min(1, (c - MELT) / (VANISH - MELT));
+        const s = 1 - easeOut(k);
+        ice.scale.set(1.15*Math.max(0.001, s), 0.55*Math.max(0.001, s), 1.15*Math.max(0.001, s));
+        ice.position.set(0, restY(1) - 0.2*k, 0);
+        melt = 1;
+        if (k >= 1){ ice.visible = false; iceState = 'gone'; }
+        if (cherryState === 'on'){ cherryState = 'tofloat'; cherryT = now; cherryFrom.copy(cherry.position); }
+      }
+      if (iceState === 'gone') melt = 1;
+    }
+
+    // クリーム層と筋
+    const creamTarget = Math.min(0.8, melt * 0.95);
+    if (now - creamFadeT < 2.5) creamVal = Math.max(0, creamVal - dt*0.45);
+    else creamVal += (creamTarget - creamVal) * Math.min(1, dt*0.8);
+    U.uCream.value = creamVal;
+    U.uStreak.value = melt > 0.15 && melt < 0.98 ? (0.5 + 0.5*Math.sin(now*0.35)) * Math.min(1, (melt-0.15)*4) : 0;
+
+    // ---- さくらんぼ ----
+    const iceTop = new THREE.Vector3(ice.position.x + 0.03, ice.position.y + ICE_R*ice.scale.y*0.97 + 0.085, ice.position.z + 0.08);
+    const floatPos = new THREE.Vector3(0.04, surfY(0.04, 0.08) + 0.04 + 0.024*Math.sin(now*1.6), 0.08);
+    let cs = 1;
+    if (cherryState === 'wait' && now >= cherryT){ cherryState = 'fall'; cherryT = now; cherry.visible = true; }
+    if (cherryState === 'fall'){
+      const td = now - cherryT; const y = 4.2 - 7*td*td;
+      cherry.position.set(iceTop.x, Math.max(y, iceTop.y), iceTop.z);
+      if (y <= iceTop.y){ cherryState = 'on'; cherryT = now; }
+    }
+    if (cherryState === 'hop'){
+      const k = Math.min(1, (now - cherryT) / 0.5);
+      cherry.position.lerpVectors(cherryFrom, iceTop, k); cherry.position.y += Math.sin(k*Math.PI) * 0.4;
+      if (k >= 1){ cherryState = 'on'; cherryT = now; }
+    }
+    if (cherryState === 'on'){
+      cherry.position.copy(iceTop);
+      const tl = now - cherryT; if (tl < 1.2) cs = 1 - 0.16*Math.exp(-5*tl)*Math.cos(Math.PI*2*3*tl);
+      cherry.rotation.set(0.05, 0, 0.18 + THREE.MathUtils.degToRad(3)*Math.sin(now*Math.PI*2/5));
+    }
+    if (cherryState === 'tofloat'){
+      const k = Math.min(1, (now - cherryT) / 2.0);
+      cherry.position.lerpVectors(cherryFrom, floatPos, easeOut(k));
+      if (k >= 1) cherryState = 'float';
+    }
+    if (cherryState === 'float' || cherryState === 'tofloat'){
+      if (cherryState === 'float') cherry.position.copy(floatPos);
+      cherry.rotation.set(0.05, 0, 0.18 + THREE.MathUtils.degToRad(10)*Math.sin(now*1.3));
+    }
+    cherryBall.scale.set(1/Math.sqrt(cs), cs, 1/Math.sqrt(cs));
+
+    // ---- 氷 ----
+    const lowEnd = S.p > 0.97;
+    if (lowEnd && !clinked){ clinked = true; clinkT = now; }
+    if (S.p < 0.9) clinked = false;
+    cubes.forEach((cb, i) => {
+      const d = cb.userData;
+      const rad = Math.min(d.rad, Math.max(0.05, innerR(L) - 0.16));
+      const x = Math.cos(d.ang)*rad, z = Math.sin(d.ang)*rad;
+      const bob = 0.028*Math.sin(now*Math.PI*2/d.T + d.ph);
+      cb.position.set(x, Math.max(surfY(x, z) - 0.06 + bob, BOT_Y + 0.14), z);
+      let cl = 0; if (i === 0 && clinked){ cl = THREE.MathUtils.degToRad(15) * easeOut((now - clinkT)/0.35); }
+      cb.rotation.set(0.25*Math.sin(now*Math.PI*2/d.T + d.ph*2), now*0.6/d.T*Math.PI + d.ph, 0.18*Math.cos(now*Math.PI*2/d.T + d.ph) + cl);
+    });
+
+    // ---- ストロー ----
+    straw.quaternion.copy(strawBaseQ);
+    straw.rotateZ(THREE.MathUtils.degToRad(1.5) * Math.sin(now*1.4) );
+    straw.rotateX(THREE.MathUtils.degToRad(0.8) * Math.sin(now*1.1 + 1.0));
+    const sLevel = (L - SB.y) / sDir.y;
+    colU.uCut.value = Math.max(0, sLevel + (SL - 0.03 - sLevel) * Math.min(1, suck));
+    for (let i = 0; i < NSB; i++){
+      if (suck > 0.08){
+        const s = colU.uCut.value - 0.02 - ((now*1.7 + i*0.2) % 1) * 0.12;
+        v3.copy(sDir).multiplyScalar(s).add(SB);
+        const r = 0.012 + 0.008*Math.sin(now*9 + i);
+        M4.makeScale(r, r, r); M4.setPosition(v3.x + Math.sin(i*2.1)*0.012, v3.y, v3.z + Math.cos(i*2.1)*0.012);
+      } else M4.makeScale(0, 0, 0);
+      sbub.setMatrixAt(i, M4);
+    }
+    sbub.instanceMatrix.needsUpdate = true;
+
+    // ---- 注ぎ足しの光 ----
+    pourMat.opacity = Math.max(pourA, now > 0.6 && now < 2.0 ? 1 - Math.max(0, (now - 1.6)/0.4) : 0);
+    pour.visible = pourMat.opacity > 0.01;
+    pour.position.y = L; pour.scale.y = Math.max(0.01, 4.5 - L);
+
+    // ---- 泡 ----
+    let target2 = quality >= 2 ? 22 : 45;
+    const scrolling = Math.abs(vel) > 5;
+    if (scrolling) target2 *= 2;
+    if (S.p > 0.9) target2 = Math.round(target2 * 0.35);
+    const maxB = quality >= 2 ? 45 : NB;
+    target2 = Math.min(target2, maxB);
+    let active = 0; for (let i = 0; i < maxB; i++) active += ba[i];
+    if (S.burst > 0){
+      let need = Math.min(20, S.burst); S.burst = 0;
+      for (let i = 0; i < maxB && need > 0; i++) if (!ba[i]){ spawnBubble(i, true); need--; active++; }
+      for (let i = 0; i < maxB && need > 0; i++){ const j = Math.floor(Math.random()*maxB); spawnBubble(j, true); need--; }
+    }
+    if (active < target2 && pourIntro > 0.5){
+      for (let i = 0, n = 0; i < maxB && n < 2; i++) if (!ba[i] && Math.random() < 0.35){ spawnBubble(i, false); n++; active++; }
+    }
+    for (let i = 0; i < NB; i++){
+      if (!ba[i] || i >= maxB){ ba[i] = 0; M4.makeScale(0, 0, 0); bubbles.setMatrixAt(i, M4); continue; }
+      by[i] += bv[i] * dt * (scrolling ? 1.35 : 1);
+      bx[i] += Math.sin(now*3.2 + bp[i]) * 0.07 * dt; bz[i] += Math.cos(now*2.7 + bp[i]) * 0.07 * dt;
+      const rm = innerR(by[i]) * 0.88, rr = Math.hypot(bx[i], bz[i]);
+      if (rr > rm && rr > 0){ bx[i] *= rm/rr; bz[i] *= rm/rr; }
+      const sy = surfY(bx[i], bz[i]);
+      if (by[i] >= sy - bs[i]){
+        // 弾ける
+        ripple(bx[i], bz[i]);
+        if (Math.random() < 1/5.5){
+          v3.set(bx[i], sy, bz[i]).applyMatrix4(glassGroup.matrixWorld).project(camera);
+          S.pop((v3.x*0.5 + 0.5)*innerWidth, (-v3.y*0.5 + 0.5)*innerHeight);
+        }
+        if (active > target2){ ba[i] = 0; active--; M4.makeScale(0, 0, 0); bubbles.setMatrixAt(i, M4); continue; }
+        spawnBubble(i, false);
+      }
+      const g = 0.6 + 0.4 * Math.min(1, Math.max(0, (by[i] - BOT_Y) / Math.max(0.1, sy - BOT_Y)));
+      const s = bs[i] * g;
+      M4.makeScale(s, s, s); M4.setPosition(bx[i], by[i], bz[i]); bubbles.setMatrixAt(i, M4);
+    }
+    bubbles.instanceMatrix.needsUpdate = true;
+
+    // ---- しぶき ----
+    for (let i = 0; i < NS; i++){
+      const s = sp[i];
+      if (s.life > 0){
+        s.vy -= 6*dt; s.x += s.vx*dt; s.y += s.vy*dt; s.z += s.vz*dt; s.life -= dt*1.3;
+        if (s.y < surfY(s.x, s.z) && s.vy < 0) s.life = 0;
+        const r = s.r * Math.max(0, s.life);
+        M4.makeScale(r, r, r); M4.setPosition(s.x, s.y, s.z);
+      } else M4.makeScale(0, 0, 0);
+      splash.setMatrixAt(i, M4);
+    }
+    splash.instanceMatrix.needsUpdate = true;
+
+    // ---- 看板の赤と同期 ----
+    const rf = S.redF;
+    redLight.intensity = 1.2 * rf;
+    const envK = 0.35 + 0.65 * rf;
+    for (const m of envMats) m.envMapIntensity = m.userData.baseEnv * envK;
+
+    if (refl.visible) syncRefl();
+    composer.render();
+    if (!S.ready){ S.ready = true; }
+  }
+  raf = requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
