@@ -3,6 +3,114 @@
   "repo": "neoncreamsoda-hub/neoncreamsoda",
   "items": [
     {
+      "id": "r03-06",
+      "title": "cyber-flyer",
+      "concept": "深夜の電柱に貼られた号外チラシ。黄・墨・水色の3版の刷りはボロボロ、テープで貼った写真プリントだけは本物",
+      "round": 3,
+      "path": "prototypes/r03-06-cyber-flyer/",
+      "thumb": "prototypes/r03-06-cyber-flyer/thumb.jpg",
+      "tags": [
+        "cyberpunk",
+        "flyer",
+        "yellow",
+        "glitch",
+        "photo",
+        "neon-min"
+      ]
+    },
+    {
+      "id": "r03-05",
+      "title": "blue-window",
+      "concept": "青い紙の上の、夏の終わりの甘いもの。白い紙と青い筆文字・空・水の中に、無加工のスイーツ写真だけが生のまま浮かび、帯に切られ、窓を開けられ、筆文字にまたがれる",
+      "round": 3,
+      "path": "prototypes/r03-05-blue-window/",
+      "thumb": "prototypes/r03-05-blue-window/thumb.jpg",
+      "tags": [
+        "blue",
+        "paper",
+        "brush-type",
+        "photo",
+        "no-filter",
+        "strips",
+        "window",
+        "scroll",
+        "minimal",
+        "neon-accent"
+      ]
+    },
+    {
+      "id": "r03-04",
+      "title": "after-hours-showcase",
+      "concept": "シャッター半分の深夜の喫茶、曇ったガラスの回転ショーケースの扉が開いて無加工の写真が手渡される",
+      "round": 3,
+      "path": "prototypes/r03-04-after-hours-showcase/",
+      "thumb": "prototypes/r03-04-after-hours-showcase/thumb.jpg",
+      "tags": [
+        "neon",
+        "3d",
+        "glossy",
+        "kissaten",
+        "showcase",
+        "brass",
+        "fog-glass",
+        "real-photo"
+      ]
+    },
+    {
+      "id": "r03-03",
+      "title": "cosmos-window",
+      "concept": "コピー機で刷った惑星スイーツが公転する黒い天文台。紙の月は観測窓のシャッターで、標本を指すと絞り羽根がカクカク開き、無加工の本物のスイーツ写真が浮かぶ",
+      "round": 3,
+      "path": "prototypes/r03-03-cosmos-window/",
+      "thumb": "prototypes/r03-03-cosmos-window/thumb.jpg",
+      "tags": [
+        "monochrome",
+        "collage",
+        "orbit",
+        "specimen",
+        "halftone",
+        "raw-photo",
+        "iris",
+        "neon-accent",
+        "scroll"
+      ]
+    },
+    {
+      "id": "r03-02",
+      "title": "halftone-peel",
+      "concept": "3版の網点ポスターを指でこすると紙が破れ、真下から無加工のスイーツ写真が出る。角をめくると1枚まるごと剥がれて版替え、ローラーが刷り直す",
+      "round": 3,
+      "path": "prototypes/r03-02-halftone-peel/",
+      "thumb": "prototypes/r03-02-halftone-peel/thumb.jpg",
+      "tags": [
+        "halftone",
+        "riso",
+        "peel",
+        "scratch",
+        "photo",
+        "neon"
+      ]
+    },
+    {
+      "id": "r03-01",
+      "title": "vapor-desktop",
+      "concept": "画面は16色、ビューアだけ1677万色。紫1色に沈んだ午前3時のvaporwave OSで、.jpg を開いた窓の中にだけ無加工のスイーツ写真がくっきり出る",
+      "round": 3,
+      "path": "prototypes/r03-01-vapor-desktop/",
+      "thumb": "prototypes/r03-01-vapor-desktop/thumb.jpg",
+      "tags": [
+        "retro-os",
+        "vaporwave",
+        "purple",
+        "pixel",
+        "plaster",
+        "neon-accent",
+        "own-photo",
+        "true-color-viewer",
+        "auto-operator"
+      ]
+    },
+    {
       "id": "r02-05",
       "title": "color-return",
       "concept": "暗室に眠るスイーツの保管庫。ときどき写真の中のお菓子だけが、現像液から色を取り戻す",
