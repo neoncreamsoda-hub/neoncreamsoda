@@ -3,6 +3,107 @@
   "repo": "neoncreamsoda-hub/neoncreamsoda",
   "items": [
     {
+      "id": "r04-05",
+      "title": "vapor-cyber-os",
+      "concept": "色のない灰色のOSに、号外アプリだけが色を持ちこむ",
+      "round": 4,
+      "path": "prototypes/r04-05-vapor-cyber-os/",
+      "thumb": "prototypes/r04-05-vapor-cyber-os/thumb.jpg",
+      "tags": [
+        "vaporwave",
+        "cyberpunk",
+        "retro-os",
+        "flyer",
+        "neon-leak",
+        "3d",
+        "photo-unretouched",
+        "hidden"
+      ]
+    },
+    {
+      "id": "r04-04",
+      "title": "cosmos-window-touch",
+      "concept": "刷り物の宇宙の観測窓の真下に標本の引き出しが付いた。切手を1タップで月のシャッターが0.25秒で開き、窓を叩けば次のアングル、払えば隣のケーキ。閉じた月は指で回すと満ち欠けし、生写真の色を1点だけ盗める",
+      "round": 4,
+      "path": "prototypes/r04-04-cosmos-window-touch/",
+      "thumb": "prototypes/r04-04-cosmos-window-touch/thumb.jpg",
+      "tags": [
+        "monochrome",
+        "collage",
+        "orbit",
+        "specimen",
+        "halftone",
+        "raw-photo",
+        "iris",
+        "neon-accent",
+        "tap-fast",
+        "tray",
+        "play"
+      ]
+    },
+    {
+      "id": "r04-03",
+      "title": "cyber-flyer-crumple",
+      "concept": "電柱の号外は、読んだら丸めて捨てていい。どうせ次の号がすぐ貼られる。写真は本物のまま、壊れたスキャナーの加工コピーが少しだけ紛れ込む",
+      "round": 4,
+      "path": "prototypes/r04-03-cyber-flyer-crumple/",
+      "thumb": "prototypes/r04-03-cyber-flyer-crumple/thumb.jpg",
+      "tags": [
+        "cyberpunk",
+        "flyer",
+        "yellow",
+        "glitch",
+        "photo",
+        "play",
+        "crumple",
+        "scan"
+      ]
+    },
+    {
+      "id": "r04-02",
+      "title": "halftone-peel-tap",
+      "concept": "刷り見本帳の札をめくる掲示板。下の番号札1タップで9品の網点ポスターが0.35秒で刷り替わり、同じ札をもう1回で紙ごと飛んで無加工の生写真モード。つまみ・ハンコ・インク壺・揉む・ぶら下がるネオンで紙とインクだけ壊して遊べる",
+      "round": 4,
+      "path": "prototypes/r04-02-halftone-peel-tap/",
+      "thumb": "prototypes/r04-02-halftone-peel-tap/thumb.jpg",
+      "tags": [
+        "halftone",
+        "riso",
+        "peel",
+        "scratch",
+        "photo",
+        "neon",
+        "index",
+        "play"
+      ]
+    },
+    {
+      "id": "r04-01",
+      "title": "vapor-desktop-fine",
+      "concept": "画面は16色、ビューアだけ1677万色。ただし石膏は16色のまま本気を出した。SDFレイマーチングで巻き毛61・溝24本・指の関節まで彫った紫の胸像と柱、.jpgは1タップで無加工写真、ごみ箱→顔→柱→ごみ箱で誰にも言っていないフォルダが開く",
+      "round": 4,
+      "path": "prototypes/r04-01-vapor-desktop-fine/",
+      "thumb": "prototypes/r04-01-vapor-desktop-fine/thumb.jpg",
+      "tags": [
+        "retro-os",
+        "vaporwave",
+        "purple",
+        "pixel",
+        "plaster",
+        "sdf-raymarch",
+        "webgl",
+        "dither",
+        "engraving-hatch",
+        "neon-accent",
+        "own-photo",
+        "true-color-viewer",
+        "one-tap",
+        "auto-operator",
+        "secret",
+        "useless-apps"
+      ]
+    },
+    {
       "id": "r03-06",
       "title": "cyber-flyer",
       "concept": "深夜の電柱に貼られた号外チラシ。黄・墨・水色の3版の刷りはボロボロ、テープで貼った写真プリントだけは本物",
